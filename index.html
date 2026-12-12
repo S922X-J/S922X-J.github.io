@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>S922X-J Mainline Linux — Clean-Room Dolby Vision &amp; FEL on Ugoos AM6B+</title>
-  <meta name="description" content="Mainline Linux v7.2+ for Amlogic S922X-J (Ugoos AM6B+) with clean-room open-source Dolby Vision (TV-LED CMv2.9/CMv4.0, Profile 7 FEL dual-layer, LLDV, DV to HDR10, HDR10+ to DV P8.1) and zero proprietary dovi.ko.">
+  <title>S922X-J Mainline Linux — Ecosystem Hub, Clean-Room Dolby Vision &amp; FEL on Ugoos AM6B+</title>
+  <meta name="description" content="Documentation hub for S922X-J Mainline Linux v7.2+ on Ugoos AM6B+: repository dependency map, Armbian / LibreELEC / Buildroot images, clean-room Dolby Vision &amp; Profile 7 FEL architecture, live silicon results, and upstream Linux / ALSA / FFmpeg / Mesa submissions.">
   <style>
     :root {
       --bg: #f8fafc;
@@ -177,6 +177,26 @@
       word-break: break-word;
     }
 
+    pre {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--text);
+      overflow-x: auto;
+    }
+
+    pre code {
+      background: none;
+      border: 0;
+      padding: 0;
+      font-size: inherit;
+    }
+
     a {
       color: var(--accent);
       text-decoration: none;
@@ -204,7 +224,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -236,7 +256,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
@@ -244,7 +264,7 @@
       color: var(--text-secondary);
       font-size: 13px;
       font-weight: 500;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: var(--radius-sm);
       transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
@@ -277,7 +297,7 @@
       width: 1px;
       height: 20px;
       background: var(--border-strong);
-      margin: 0 4px;
+      margin: 0 3px;
     }
 
     .theme-btn {
@@ -320,13 +340,13 @@
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.2;
-      max-width: 980px;
+      max-width: 1020px;
     }
 
     .hero-sub {
       margin: 0 0 16px;
       color: var(--text-secondary);
-      max-width: 960px;
+      max-width: 980px;
       font-size: 14.5px;
       line-height: 1.6;
     }
@@ -399,7 +419,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
-      margin-bottom: 36px;
+      margin-bottom: 38px;
     }
 
     .kpi-card {
@@ -448,7 +468,7 @@
 
     /* Sections */
     section {
-      margin-bottom: 40px;
+      margin-bottom: 44px;
       scroll-margin-top: 68px;
     }
 
@@ -472,7 +492,7 @@
       margin: 4px 0 0;
       color: var(--text-secondary);
       font-size: 13.5px;
-      max-width: 920px;
+      max-width: 940px;
     }
 
     /* Badges */
@@ -526,6 +546,13 @@
       background: var(--slate-bg);
       color: var(--slate-text);
       border-color: var(--slate-border);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
     }
 
     /* Mode Pill Grid */
@@ -592,6 +619,11 @@
       overflow: hidden;
     }
 
+    .table-card + .table-card,
+    .arch-card + .table-card {
+      margin-top: 16px;
+    }
+
     .table-scroll {
       overflow-x: auto;
     }
@@ -649,7 +681,7 @@
       white-space: nowrap;
     }
 
-    /* Architecture Diagram Card */
+    /* Diagram Cards */
     .arch-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -659,16 +691,20 @@
     }
 
     .arch-diagram-wrap {
-      padding: 18px 18px 12px;
+      padding: 18px 18px 14px;
       overflow-x: auto;
       border-bottom: 1px solid var(--border);
       background: var(--bg-subtle);
     }
 
+    .arch-diagram-wrap.no-bottom-border {
+      border-bottom: none;
+    }
+
     .arch-svg {
       display: block;
       width: 100%;
-      min-width: 860px;
+      min-width: 880px;
       max-width: 1360px;
       height: auto;
       margin: 0 auto;
@@ -713,11 +749,87 @@
       line-height: 1.48;
     }
 
+    /* Quickstart Steps Grid */
+    .steps-panel {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid #0ea5e9;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .steps-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .steps-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--text);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+    }
+
+    .step-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 750;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-box p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
     /* Analysis / Ethos Cards */
     .analysis-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 16px;
+      margin-top: 16px;
     }
 
     .analysis-card {
@@ -809,13 +921,15 @@
       </a>
       <nav class="nav-links" aria-label="Site navigation">
         <a href="index.html" class="page-tab active" aria-current="page">Overview</a>
+        <a href="architecture.html" class="page-tab">Architecture &amp; Boot</a>
         <a href="parity-matrix.html" class="page-tab">Parity Matrix</a>
         <span class="pill-divider" aria-hidden="true"></span>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#distros">Distros &amp; Boot</a>
         <a href="#silicon-results">Silicon Results</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#repositories">Repositories</a>
-        <a href="#ethos">Clean-Room &amp; Upstream</a>
-        <a href="https://github.com/S922X-J" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="#architecture">Auto-DV Bridge</a>
+        <a href="#upstream">Upstream</a>
+        <a href="https://github.com/S922X-J" target="_blank" rel="noopener">GitHub &#8599;</a>
       </nav>
       <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle light or dark theme">
         <span id="themeIcon" aria-hidden="true">◐</span>
@@ -825,27 +939,27 @@
   </header>
 
   <main class="container">
-    <!-- 1. What This Is -->
+    <!-- Hero: What This Is -->
     <div class="hero" id="overview">
-      <h1>Mainline Linux v7.2+ with Clean-Room Dolby Vision &amp; Profile 7 FEL for Amlogic S922X-J</h1>
+      <h1>Mainline Linux v7.2+ Ecosystem &amp; Clean-Room Dolby Vision for Amlogic S922X-J</h1>
       <p class="hero-sub">
-        Mainline Linux <code>v7.2+</code> (<code>v7.2.11</code> baseline) for the <strong>Amlogic S922X-J</strong> (<code>G12B</code>, <strong>Ugoos AM6B+</strong>) implementing open-source Dolby Vision display processing directly in <code>drm/meson</code> and <code>dw-hdmi</code>—covering <strong>TV-LED</strong> (<code>CMv2.9</code> and <code>CMv4.0</code>), <strong>Profile 7 Full Enhancement Layer (FEL)</strong> dual-layer hardware composition, <strong>Player-LED LLDV</strong>, <strong>Dolby Vision &rarr; HDR10</strong>, and integer <strong>HDR10+ &rarr; Dolby Vision Profile 8.1</strong> conversion—with zero proprietary <code>dovi.ko</code> module and zero vendor BSP kernel dependencies.
+        Open-source mainline Linux (<code>am6b-v7.2.11</code>, 74 patches) for the <strong>Amlogic S922X-J</strong> (<code>G12B</code>, <strong>Ugoos AM6B+</strong>) implementing clean-room Dolby Vision display processing in <code>drm/meson</code> and <code>dw-hdmi</code>—covering <strong>TV-LED</strong> (<code>CMv2.9</code> and <code>CMv4.0</code>), <strong>Profile 7 Full Enhancement Layer (FEL)</strong> dual-layer hardware composition, <strong>Player-LED LLDV</strong>, <strong>Dolby Vision &rarr; HDR10</strong>, and integer <strong>HDR10+ &rarr; Dolby Vision Profile 8.1</strong> conversion—with zero proprietary <code>dovi.ko</code> module and automated GitHub Actions USB image builds across Armbian, LibreELEC, and Buildroot.
       </p>
       <div class="hero-actions">
-        <a class="btn-link primary" href="parity-matrix.html">Inspect Subsystem &amp; Blob Parity Matrix &rarr;</a>
-        <a class="btn-link" href="https://github.com/S922X-J/linux" target="_blank" rel="noopener">Kernel Tree (<code>S922X-J/linux</code>)</a>
-        <a class="btn-link" href="https://github.com/S922X-J/dovi-core" target="_blank" rel="noopener">Clean-Room DV Core &amp; Spec (<code>dovi-core</code>)</a>
-        <a class="btn-link" href="https://github.com/S922X-J" target="_blank" rel="noopener">All GitHub Repositories</a>
+        <a class="btn-link primary" href="#ecosystem">Explore Repository Ecosystem &darr;</a>
+        <a class="btn-link" href="architecture.html">74-Patch Architecture &amp; Boot Deep-Dive &rarr;</a>
+        <a class="btn-link" href="parity-matrix.html">Subsystem &amp; Blob Parity Matrix &rarr;</a>
+        <a class="btn-link" href="https://github.com/S922X-J" target="_blank" rel="noopener"><code>github.com/S922X-J</code> &#8599;</a>
       </div>
       <div class="meta-strip">
-        <span class="meta-chip"><strong>Target Hardware:</strong> Ugoos AM6B+ (Amlogic S922X-J Rev B, 4 GB LPDDR4, 32 GB HS200 eMMC)</span>
-        <span class="meta-chip"><strong>Kernel Baseline:</strong> Mainline Linux <code>v7.2.11</code></span>
-        <span class="meta-chip"><strong>DV Engine:</strong> Clean-room C11 + <code>#![no_std]</code> Rust (<code>GPL-2.0-only OR MIT</code>)</span>
-        <span class="meta-chip"><strong>Boot Safety:</strong> External USB boot on unmodified stock bootloader (0 eMMC writes)</span>
+        <span class="meta-chip"><strong>Target Board:</strong> Ugoos AM6B+ (S922X-J Rev B, 4 GB LPDDR4, 32 GB HS200 eMMC)</span>
+        <span class="meta-chip"><strong>Kernel Branch:</strong> <code>S922X-J/linux</code> <code>am6b-v7.2.11</code> (74 patches: <code>0001</code>–<code>0074</code>)</span>
+        <span class="meta-chip"><strong>DV Reference &amp; Spec:</strong> <code>S922X-J/dovi-core</code> (C11 + <code>#![no_std]</code> Rust, <code>GPL-2.0-only OR MIT</code>)</span>
+        <span class="meta-chip"><strong>Boot Mechanism:</strong> External USB via unmodified stock <code>U-Boot 2015.01</code> (0 eMMC writes)</span>
       </div>
     </div>
 
-    <div class="kpi-grid" aria-label="Headline silicon metrics">
+    <div class="kpi-grid" aria-label="Headline silicon and ecosystem metrics">
       <div class="kpi-card kpi-accent-green">
         <div class="kpi-label">LG OLED Visual Modes</div>
         <div class="kpi-value">7 <span class="kpi-denom">/ 7 PASS</span></div>
@@ -863,69 +977,436 @@
       </div>
 
       <div class="kpi-card kpi-accent-violet">
-        <div class="kpi-label">Proprietary Kernel Modules</div>
-        <div class="kpi-value">0 <span class="kpi-denom">modules</span></div>
+        <div class="kpi-label">Mainline Kernel Queue</div>
+        <div class="kpi-value">74 <span class="kpi-denom">patches</span></div>
         <div class="kpi-detail">
-          Vendor <code>dovi.ko</code>, <code>amvdec_ports</code>, <code>amhdmitx</code>, Mali DDK <code>mali_kbase</code>, and <code>dhd.ko</code> replaced by in-tree mainline drivers and 2 standard <code>linux-firmware</code> files.
+          <code>0001</code>–<code>0068</code> live-verified on silicon; <code>0069</code>–<code>0074</code> add ES8388 slave MCLK, Auto-DV/Auto-FEL/HDR10+&rarr;P8.1 sideband bridge, and MPEG-4/H.263 decode.
         </div>
       </div>
 
       <div class="kpi-card kpi-accent-slate">
-        <div class="kpi-label">Internal eMMC Modifications</div>
-        <div class="kpi-value">0 <span class="kpi-denom">bytes written</span></div>
+        <div class="kpi-label">Proprietary Modules &amp; eMMC Writes</div>
+        <div class="kpi-value">0 <span class="kpi-denom">.ko / 0 B</span></div>
         <div class="kpi-detail">
-          Headless Armbian Noble (Ubuntu 24.04 ARM64) boots from removable USB via stock <code>U-Boot 2015.01</code>; internal Android or CoreELEC eMMC stays untouched.
+          Zero vendor <code>.ko</code> modules and zero internal eMMC writes; bootable USB images build automatically via dedicated GitHub Actions CI workflows.
         </div>
       </div>
     </div>
 
-    <!-- 2. Live Silicon Results -->
+    <!-- 1. Ecosystem Dependency & Build Flow + Repository Map -->
+    <section id="ecosystem">
+      <div class="section-head">
+        <div>
+          <h2>S922X-J Repository Ecosystem &amp; CI Build Graph</h2>
+          <p class="section-desc">
+            The <a href="https://github.com/S922X-J" target="_blank" rel="noopener"><code>github.com/S922X-J</code></a> organization splits clean-room algorithm specification, kernel and userspace plumbing forks, and bootable OS image builders into focused repositories coordinated by <code>linux-ugoos-am6b</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="arch-card">
+        <div class="arch-diagram-wrap no-bottom-border">
+          <svg class="arch-svg" viewBox="0 0 1160 450" role="img" aria-labelledby="ecoTitle ecoDesc">
+            <title id="ecoTitle">S922X-J Repository Dependency and Automated CI Build Flow</title>
+            <desc id="ecoDesc">Three-stage dependency graph: Tier 1 dovi-core feeds Tier 2 plumbing forks (linux am6b-v7.2.11, ffmpeg AM21C10 DRMPRIME, alsa-ucm-conf UGOOS-AM6B-PLUS, and planned mesa panvk Bifrost v7), which feed Tier 3 distribution image builders with GitHub Actions CI (armbian-build, LibreELEC.tv, and buildroot), coordinated across the bottom spine by linux-ugoos-am6b and documented by S922X-J.github.io.</desc>
+            <defs>
+              <marker id="ecoArrowAccent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)" />
+              </marker>
+              <marker id="ecoArrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--green-text)" />
+              </marker>
+              <marker id="ecoArrowMuted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--text-muted)" />
+              </marker>
+            </defs>
+
+            <!-- Column Headers -->
+            <text x="24" y="26" fill="var(--text-muted)" font-size="11" font-weight="700" letter-spacing="0.06em">1. SPEC &amp; REFERENCE CORE</text>
+            <text x="312" y="26" fill="var(--text-muted)" font-size="11" font-weight="700" letter-spacing="0.06em">2. KERNEL &amp; USERSPACE PLUMBING</text>
+            <text x="688" y="26" fill="var(--text-muted)" font-size="11" font-weight="700" letter-spacing="0.06em">3. DISTRO BUILDERS (GITHUB ACTIONS CI)</text>
+            <text x="1008" y="26" fill="var(--text-muted)" font-size="11" font-weight="700" letter-spacing="0.06em">4. USB ARTIFACT</text>
+
+            <!-- Tier 1: dovi-core -->
+            <rect x="20" y="42" width="248" height="150" rx="9" fill="var(--violet-bg)" stroke="var(--violet-border)" stroke-width="1.5" />
+            <text x="36" y="66" fill="var(--text)" font-size="13.5" font-weight="750" class="mono-svg">S922X-J/dovi-core</text>
+            <text x="36" y="86" fill="var(--violet-text)" font-size="11" font-weight="700">ACTIVE • C11 + #![no_std] Rust CI</text>
+            <text x="36" y="108" fill="var(--text-secondary)" font-size="11.5">• 4-part G12A/G12B HW spec</text>
+            <text x="36" y="126" fill="var(--text-secondary)" font-size="11.5">• RPU + Composer + ICtCp_DM</text>
+            <text x="36" y="144" fill="var(--text-secondary)" font-size="11.5">• VSVDB / VSIF / OutputMd</text>
+            <text x="36" y="162" fill="var(--text-secondary)" font-size="11.5">• ST 2094-40 HDR10+ -&gt; DV P8.1</text>
+            <text x="36" y="180" fill="var(--text-muted)" font-size="11" class="mono-svg">GPL-2.0-only OR MIT</text>
+
+            <!-- Arrow dovi-core -> linux -->
+            <path d="M 268 96 L 306 96" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#ecoArrowAccent)" />
+
+            <!-- Tier 2a: S922X-J/linux -->
+            <rect x="310" y="42" width="332" height="110" rx="9" fill="var(--accent-soft)" stroke="var(--accent-border)" stroke-width="1.5" />
+            <text x="326" y="65" fill="var(--text)" font-size="13.5" font-weight="750" class="mono-svg">S922X-J/linux</text>
+            <text x="480" y="65" fill="var(--accent)" font-size="11" font-weight="700" class="mono-svg">am6b-v7.2.11 (74p)</text>
+            <text x="326" y="86" fill="var(--text-secondary)" font-size="11.5">• drm/meson Core 1A/2A/3 + VD2 AFBCD1 FEL</text>
+            <text x="326" y="104" fill="var(--text-secondary)" font-size="11.5">• meson-vdec AM21C10, hevc_multi, MPEG-4/H.263</text>
+            <text x="326" y="122" fill="var(--text-secondary)" font-size="11.5">• Auto-DV / Auto-FEL / HDR10+-&gt;P8.1 sideband</text>
+            <text x="326" y="140" fill="var(--text-secondary)" font-size="11.5">• HS200 eMMC, ES8388 MCLK, BJT thermal, HBR</text>
+
+            <!-- Tier 2b: S922X-J/ffmpeg -->
+            <rect x="310" y="164" width="332" height="62" rx="8" fill="var(--surface)" stroke="var(--border-strong)" />
+            <text x="326" y="186" fill="var(--text)" font-size="13" font-weight="750" class="mono-svg">S922X-J/ffmpeg</text>
+            <text x="516" y="186" fill="var(--green-text)" font-size="11" font-weight="700">ACTIVE • Zero DV Code</text>
+            <text x="326" y="205" fill="var(--text-secondary)" font-size="11.5">V4L2-DRMPRIME VIDIOC_EXPBUF + AM21C10 / AM21C FBC</text>
+
+            <!-- Tier 2c: S922X-J/alsa-ucm-conf -->
+            <rect x="310" y="238" width="332" height="62" rx="8" fill="var(--surface)" stroke="var(--border-strong)" />
+            <text x="326" y="260" fill="var(--text)" font-size="13" font-weight="750" class="mono-svg">S922X-J/alsa-ucm-conf</text>
+            <text x="536" y="260" fill="var(--green-text)" font-size="11" font-weight="700">ACTIVE • Syntax 4</text>
+            <text x="326" y="279" fill="var(--text-secondary)" font-size="11.5">UGOOS-AM6B-PLUS: HDMI1, HDMI2 8ch HBR, SPDIF, Line</text>
+
+            <!-- Tier 2d: S922X-J/mesa (Planned) -->
+            <rect x="310" y="312" width="332" height="54" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)" stroke-dasharray="5 4" />
+            <text x="326" y="333" fill="var(--text)" font-size="12.5" font-weight="750" class="mono-svg">S922X-J/mesa</text>
+            <text x="488" y="333" fill="var(--amber-text)" font-size="11" font-weight="700">PLANNED • Bifrost v7</text>
+            <text x="326" y="352" fill="var(--text-muted)" font-size="11.5">Upstream panvk Vulkan conformance for Mali-G52 MP6</text>
+
+            <!-- Fan-out bus from Tier 2 -> Tier 3 -->
+            <path d="M 642 96 L 664 96" fill="none" stroke="var(--accent)" stroke-width="1.8" />
+            <path d="M 642 195 L 664 195" fill="none" stroke="var(--accent)" stroke-width="1.8" />
+            <path d="M 642 269 L 664 269" fill="none" stroke="var(--accent)" stroke-width="1.8" />
+            <path d="M 664 90 L 664 316" fill="none" stroke="var(--accent)" stroke-width="1.8" />
+            <path d="M 664 90 L 684 90" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ecoArrowAccent)" />
+            <path d="M 664 202 L 684 202" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ecoArrowAccent)" />
+            <path d="M 664 316 L 684 316" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ecoArrowAccent)" />
+
+            <!-- Tier 3a: armbian-build -->
+            <rect x="688" y="42" width="288" height="98" rx="9" fill="var(--green-bg)" stroke="var(--green-border)" stroke-width="1.5" />
+            <text x="704" y="65" fill="var(--text)" font-size="13" font-weight="750" class="mono-svg">S922X-J/armbian-build</text>
+            <text x="704" y="84" fill="var(--green-text)" font-size="11" font-weight="700">ACTIVE • ubuntu-24.04-arm Image CI</text>
+            <text x="704" y="103" fill="var(--text-secondary)" font-size="11.5">Armbian Noble 24.04 ARM64 (.img.xz)</text>
+            <text x="704" y="121" fill="var(--text-secondary)" font-size="11.5">Server / Desktop / Native Jellyfin + mpv</text>
+
+            <!-- Tier 3b: LibreELEC.tv -->
+            <rect x="688" y="153" width="288" height="98" rx="9" fill="var(--green-bg)" stroke="var(--green-border)" stroke-width="1.5" />
+            <text x="704" y="176" fill="var(--text)" font-size="13" font-weight="750" class="mono-svg">S922X-J/LibreELEC.tv</text>
+            <text x="704" y="195" fill="var(--green-text)" font-size="11" font-weight="700">ACTIVE • ubuntu-24.04 Image CI</text>
+            <text x="704" y="214" fill="var(--text-secondary)" font-size="11.5">PROJECT=Amlogic • ugoos-am6b-plus</text>
+            <text x="704" y="232" fill="var(--text-secondary)" font-size="11.5">Unmodified Kodi GBM appliance (.img.gz)</text>
+
+            <!-- Tier 3c: buildroot -->
+            <rect x="688" y="264" width="288" height="98" rx="9" fill="var(--green-bg)" stroke="var(--green-border)" stroke-width="1.5" />
+            <text x="704" y="287" fill="var(--text)" font-size="13" font-weight="750" class="mono-svg">S922X-J/buildroot</text>
+            <text x="704" y="306" fill="var(--green-text)" font-size="11" font-weight="700">ACTIVE • ubuntu-24.04 Image CI</text>
+            <text x="704" y="325" fill="var(--text-secondary)" font-size="11.5">ugoos_am6b_plus_defconfig (.img.xz)</text>
+            <text x="704" y="343" fill="var(--text-secondary)" font-size="11.5">Minimal fast-boot mpv + PipeWire HTPC</text>
+
+            <!-- Tier 4: Bootable USB Output -->
+            <path d="M 976 90 L 1002 90 L 1002 202 L 1006 202" fill="none" stroke="var(--green-text)" stroke-width="1.8" />
+            <path d="M 976 202 L 1006 202" fill="none" stroke="var(--green-text)" stroke-width="1.8" marker-end="url(#ecoArrowGreen)" />
+            <path d="M 976 316 L 1002 316 L 1002 202" fill="none" stroke="var(--green-text)" stroke-width="1.8" />
+
+            <rect x="1010" y="114" width="132" height="176" rx="9" fill="var(--surface)" stroke="var(--green-border)" stroke-width="1.6" />
+            <text x="1024" y="140" fill="var(--text)" font-size="12.5" font-weight="750">Bootable USB</text>
+            <text x="1024" y="160" fill="var(--text-secondary)" font-size="11" class="mono-svg">FAT32 /boot</text>
+            <text x="1024" y="177" fill="var(--text-secondary)" font-size="11" class="mono-svg">• cfgload</text>
+            <text x="1024" y="194" fill="var(--text-secondary)" font-size="11" class="mono-svg">• Image + DTB</text>
+            <text x="1024" y="211" fill="var(--text-secondary)" font-size="11" class="mono-svg">• authorized_keys</text>
+            <text x="1024" y="235" fill="var(--green-text)" font-size="11" font-weight="700">0 eMMC writes</text>
+            <text x="1024" y="252" fill="var(--green-text)" font-size="11" font-weight="700">0 baked SSH keys</text>
+            <text x="1024" y="269" fill="var(--text-muted)" font-size="10.5">SHA256 Release</text>
+
+            <!-- Bottom Coordination & Docs Spine -->
+            <rect x="20" y="382" width="760" height="54" rx="8" fill="var(--surface)" stroke="var(--accent-border)" />
+            <text x="36" y="404" fill="var(--text)" font-size="12.5" font-weight="750" class="mono-svg">S922X-J/linux-ugoos-am6b</text>
+            <text x="254" y="404" fill="var(--accent)" font-size="11" font-weight="700">ACTIVE • Integration Spine &amp; Patch CI</text>
+            <text x="36" y="423" fill="var(--text-secondary)" font-size="11.5">74-patch kernel queue • Armbian/FFmpeg/LibreELEC/Buildroot patch sets • 682-reg oracle • KMS/V4L2 test tools • LKML kits</text>
+
+            <rect x="796" y="382" width="346" height="54" rx="8" fill="var(--surface)" stroke="var(--border-strong)" />
+            <text x="812" y="404" fill="var(--text)" font-size="12.5" font-weight="750" class="mono-svg">S922X-J/S922X-J.github.io</text>
+            <text x="1032" y="404" fill="var(--green-text)" font-size="11" font-weight="700">ACTIVE • Docs Hub</text>
+            <text x="812" y="423" fill="var(--text-secondary)" font-size="11.5">Ecosystem map, 74-patch architecture &amp; parity matrix</text>
+
+            <!-- Spine Connectors -->
+            <path d="M 144 382 L 144 196" fill="none" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#ecoArrowMuted)" />
+            <path d="M 476 382 L 476 368" fill="none" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#ecoArrowMuted)" />
+            <path d="M 740 382 L 740 364" fill="none" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#ecoArrowMuted)" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Repository</th>
+                <th>Status &amp; CI</th>
+                <th>Branch / Target</th>
+                <th>Role in the S922X-J Stack</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a class="repo-link" href="https://github.com/S922X-J/linux" target="_blank" rel="noopener">S922X-J/linux</a></td>
+                <td>
+                  <div class="badge-row">
+                    <span class="badge b-green"><span class="badge-dot"></span>Active</span>
+                  </div>
+                </td>
+                <td><code>am6b-v7.2.11</code> (74 commits on <code>v7.2.11</code>)</td>
+                <td>Mainline Linux kernel tree for Amlogic S922X-J / Ugoos AM6B+: clean-room <code>drm/meson</code> Dolby Vision &amp; <code>VD2</code> <code>AFBCD1</code> FEL, <code>meson-vdec</code> 10-bit <code>AM21C10</code> / <code>hevc_multi</code> / MPEG-4 &amp; H.263 (<code>0074</code>), transparent Auto-DV / Auto-FEL / integer HDR10+&rarr;DV P8.1 sideband bridge (<code>0070</code>–<code>0073</code>), <code>dw-hdmi</code> dynamic VSIF &amp; 8ch HBR, <code>meson-gx-mmc</code> HS200 (<code>0067</code>), <code>amlogic_thermal</code> (<code>0068</code>), and <code>es8328</code> dynamic MCLK (<code>0069</code>).</td>
+              </tr>
+              <tr>
+                <td><a class="repo-link" href="https://github.com/S922X-J/dovi-core" target="_blank" rel="noopener">S922X-J/dovi-core</a></td>
+                <td>
+                  <div class="badge-row">
+                    <span class="badge b-green"><span class="badge-dot"></span>Active</span>
+                    <span class="badge b-sky">C11 + Rust CI</span>
+                  </div>
+                </td>
+                <td><code>main</code> (<code>GPL-2.0-only OR MIT</code>)</td>
+                <td>Clean-room reference library and 4-part open hardware specification (<code>docs/spec/01..04</code>): RPU bitstream parser, BL+EL composer solver, fixed-point Display Management (<code>ICtCp_DM</code>, 2%/4% LMS crosstalk, 3D/1D LUTs, <code>GenerateOutputMd</code>), VSVDB/VSIF/DRM InfoFrame builders, and integer ST 2094-40 HDR10+&rarr;DV P8.1 converter in C11 and <code>#![no_std]</code>, <code>#![forbid(unsafe_code)]</code> Rust.</td>
+              </tr>
+              <tr>
+                <td><a class="repo-link" href="https://github.com/S922X-J/linux-ugoos-am6b" target="_blank" rel="noopener">S922X-J/linux-ugoos-am6b</a></td>
+                <td>
+                  <div class="badge-row">
+                    <span class="badge b-green"><span class="badge-dot"></span>Active</span>
+                    <span class="badge b-sky">Patch Series CI</span>
+                  </div>
+                </td>
+                <td><code>main</code> (<code>GPL-2.0-only</code>)</td>
+                <td>Integration workspace coordinating the 74-patch zero-fuzz kernel queue (<code>patches/linux/</code>), downstream patch queues (<code>patches/armbian/</code>, <code>patches/ffmpeg/</code>, <code>patches/libreelec/</code>, <code>patches/buildroot/</code>), 682-register hardware verification oracle (<code>hw-reg-oracle.py</code>), KMS/V4L2 test utilities (<code>dovi-fel-play</code>, <code>dovi-drm-test</code>, <code>vdec-test</code>), opt-in Native Jellyfin overlay, and 5 standalone LKML/ALSA upstream patch kits.</td>
+              </tr>
+              <tr>
+                <td><a class="repo-link" href="https://github.com/S922X-J/armbian-build" target="_blank" rel="noopener">S922X-J/armbian-build</a></td>
+                <td>
+                  <div class="badge-row">
+                    <span class="badge b-green"><span class="badge-dot"></span>Active</span>
+                    <span class="badge b-violet">ARM64 Image CI</span>
+                  </div>
+                </td>
+                <td><code>ugoos-am6b-plus</code> (Noble 24.04)</td>
+                <td>Armbian board support building external USB <code>.img.xz</code> + <code>SHA256SUMS</code> releases natively on GitHub Actions <code>ubuntu-24.04-arm</code> against <code>S922X-J/linux</code>, with drop-in <code>/boot/authorized_keys</code> first-boot SSH import and opt-in Native Jellyfin + <code>mpv</code> DRM/KMS kiosk scaffolding.</td>
+              </tr>
+              <tr>
+                <td><a class="repo-link" href="https://github.com/S922X-J/LibreELEC.tv" target="_blank" rel="noopener">S922X-J/LibreELEC.tv</a></td>
+                <td>
+                  <div class="badge-row">
+                    <span class="badge b-green"><span class="badge-dot"></span>Active</span>
+                    <span class="badge b-violet">Image CI</span>
+                  </div>
+                </td>
+                <td><code>ugoos-am6b-plus</code> (<code>PROJECT=Amlogic</code>)</td>
+                <td>Mainline LibreELEC target (<code>DEVICE=Amlogic UBOOT_SYSTEM=ugoos-am6b-plus</code>) pairing <code>S922X-J/linux</code>, minimal zero-DV <code>AM21C10</code>/<code>AM21C</code> FFmpeg V4L2-DRMPRIME support, and <code>UGOOS-AM6B-PLUS</code> ALSA UCM2 underneath unmodified Kodi GBM, with automated GitHub Actions <code>.img.gz</code> + <code>.tar</code> release CI.</td>
+              </tr>
+              <tr>
+                <td><a class="repo-link" href="https://github.com/S922X-J/ffmpeg" target="_blank" rel="noopener">S922X-J/ffmpeg</a></td>
+                <td>
+                  <div class="badge-row">
+                    <span class="badge b-green"><span class="badge-dot"></span>Active</span>
+                  </div>
+                </td>
+                <td><code>am6b-v4l2-drmprime</code> (<code>LGPL-2.1+</code>)</td>
+                <td>Generic <code>libavcodec/v4l2_m2m</code> zero-copy <code>VIDIOC_EXPBUF</code> <code>AV_PIX_FMT_DRM_PRIME</code> export mapping 10-bit <code>V4L2_PIX_FMT_AM21C10</code> (<code>DRM_FORMAT_YUV420_10BIT</code>) and 8-bit <code>AM21C</code> scatter FBC modifiers, <code>SOURCE_CHANGE</code> 10-bit renegotiation, and <code>G_SELECTION(COMPOSE)</code> crop—with zero Dolby Vision code.</td>
+              </tr>
+              <tr>
+                <td><a class="repo-link" href="https://github.com/S922X-J/alsa-ucm-conf" target="_blank" rel="noopener">S922X-J/alsa-ucm-conf</a></td>
+                <td>
+                  <div class="badge-row">
+                    <span class="badge b-green"><span class="badge-dot"></span>Active</span>
+                  </div>
+                </td>
+                <td><code>ugoos-am6b-plus</code> (<code>BSD-3-Clause</code>)</td>
+                <td>Upstream-formatted ALSA Use Case Manager (<code>Syntax 4</code>) configuration for <code>UGOOS-AM6B-PLUS</code> (<code>axg-sound-card</code>): <code>HDMI1</code> 8ch LPCM, <code>HDMI2</code> IEC958 / 8ch 192 kHz HBR passthrough, <code>SPDIF</code> optical TOSLINK, and <code>Line</code> ES8388 3.5 mm 0 dB DAC routing for PipeWire, WirePlumber, and Kodi.</td>
+              </tr>
+              <tr>
+                <td><a class="repo-link" href="https://github.com/S922X-J/S922X-J.github.io" target="_blank" rel="noopener">S922X-J/S922X-J.github.io</a></td>
+                <td>
+                  <div class="badge-row">
+                    <span class="badge b-green"><span class="badge-dot"></span>Active</span>
+                  </div>
+                </td>
+                <td><code>main</code> (Static Pages)</td>
+                <td>Zero-dependency static HTML/CSS documentation site hosting this ecosystem overview, the <a href="architecture.html">74-patch architecture &amp; USB boot deep-dive</a>, and the interactive <a href="parity-matrix.html">subsystem &amp; binary blob verification matrix</a>.</td>
+              </tr>
+              <tr>
+                <td><a class="repo-link" href="https://github.com/S922X-J/buildroot" target="_blank" rel="noopener">S922X-J/buildroot</a></td>
+                <td>
+                  <div class="badge-row">
+                    <span class="badge b-green"><span class="badge-dot"></span>Active</span>
+                    <span class="badge b-violet">Image CI</span>
+                  </div>
+                </td>
+                <td><code>ugoos-am6b-plus</code> (<code>ugoos_am6b_plus_defconfig</code>)</td>
+                <td>Minimal fast-booting embedded rootfs target bundling <code>S922X-J/linux</code>, Mesa Panfrost, FFmpeg <code>AM21C10</code> DRMPRIME, <code>mpv</code>, PipeWire + WirePlumber + ALSA UCM2, non-persistent <code>cfgload</code> USB boot generation, and GitHub Actions <code>.img.xz</code> release CI.</td>
+              </tr>
+              <tr>
+                <td><span class="repo-link">S922X-J/mesa</span></td>
+                <td>
+                  <div class="badge-row">
+                    <span class="badge b-amber"><span class="badge-dot"></span>Planned</span>
+                  </div>
+                </td>
+                <td><code>panvk-bifrost-v7</code> (Mesa 26.3+, <code>MIT</code>)</td>
+                <td>Planned upstream-bound Mesa 26.3+ staging tree for Bifrost v7 (<code>Mali-G52 MP6</code>, <code>0x7212</code>) <code>panvk</code> Vulkan 1.3: split-SoC contiguous CMA scanout (<code>PANFROST_BO_CONTIG</code>), <code>VK_KHR_push_descriptor</code>, AFBC <code>32x8|SPARSE|SPLIT</code> WSI, and <code>deqp-vk</code> 1.3 CTS conformance for <code>mpv --vo=gpu-next --gpu-api=vulkan</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Distro Comparison & Non-Destructive USB Quick-Start -->
+    <section id="distros">
+      <div class="section-head">
+        <div>
+          <h2>Distribution Targets &amp; Non-Destructive USB Quick-Start</h2>
+          <p class="section-desc">
+            Every distribution image shares the exact same <code>S922X-J/linux</code> kernel, transparent Auto-DV / Auto-FEL / HDR10+&rarr;P8.1 bridge, zero-DV <code>AM21C10</code> FFmpeg export, and <code>UGOOS-AM6B-PLUS</code> ALSA UCM2 audio profile, differing only in userspace footprint and UI workflow.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Distribution</th>
+                <th>Primary Workload</th>
+                <th>Base OS &amp; Init</th>
+                <th>Video &amp; Graphics Stack</th>
+                <th>Audio Stack</th>
+                <th>CI Artifact &amp; Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="feature-name"><a href="https://github.com/S922X-J/armbian-build" target="_blank" rel="noopener">Armbian Noble</a></div>
+                  <div class="feature-sub"><code>S922X-J/armbian-build</code></div>
+                </td>
+                <td>Full Debian/Ubuntu server, SSH workstation, or opt-in <strong>Native Jellyfin</strong> TV kiosk</td>
+                <td>Ubuntu 24.04 LTS (<code>arm64</code>), <code>systemd</code>, full <code>apt</code> package archive</td>
+                <td><code>mpv</code> (<code>vo=gpu</code>, <code>gpu-context=drm</code>, <code>hwdec=v4l2m2m</code>) + opt-in <code>cage</code> / <code>jellyfin-mpv-shim</code> on Mesa Panfrost</td>
+                <td>PipeWire + WirePlumber + <code>UGOOS-AM6B-PLUS</code> UCM2 (<code>HDMI1</code> LPCM / <code>HDMI2</code> HBR)</td>
+                <td>
+                  <span class="badge b-green"><span class="badge-dot"></span>Active • Booted Live</span>
+                  <div class="feature-sub" style="margin-top:4px;"><code>.img.xz</code> via <code>ubuntu-24.04-arm</code> CI</div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="feature-name"><a href="https://github.com/S922X-J/LibreELEC.tv" target="_blank" rel="noopener">LibreELEC</a></div>
+                  <div class="feature-sub"><code>S922X-J/LibreELEC.tv</code></div>
+                </td>
+                <td>Turnkey living-room <strong>Kodi</strong> media center controlled via UR-01 IR remote or HDMI-CEC</td>
+                <td>Read-only SquashFS appliance (<code>PROJECT=Amlogic DEVICE=Amlogic</code>), <code>systemd</code></td>
+                <td>Unmodified <strong>Kodi GBM</strong> + <code>chewitt/ffmpeg</code> with <code>v4l2-drmprime</code> + <code>AM21C10</code>/<code>AM21C</code> FBC patch on Mesa Panfrost</td>
+                <td>ALSA direct + <code>UGOOS-AM6B-PLUS</code> UCM2 (8ch 192 kHz TrueHD/Atmos &amp; DTS-HD MA)</td>
+                <td>
+                  <span class="badge b-green"><span class="badge-dot"></span>Active • CI Wired</span>
+                  <div class="feature-sub" style="margin-top:4px;"><code>.img.gz</code> + <code>.tar</code> via <code>ubuntu-24.04</code> CI</div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="feature-name"><a href="https://github.com/S922X-J/buildroot" target="_blank" rel="noopener">Buildroot</a></div>
+                  <div class="feature-sub"><code>S922X-J/buildroot</code></div>
+                </td>
+                <td>Minimal fast-booting embedded <code>mpv</code> / Jellyfin HTPC appliance &amp; kernel testbed</td>
+                <td>Compact <code>glibc</code> embedded Linux (<code>ugoos_am6b_plus_defconfig</code>)</td>
+                <td><code>mpv</code> DRM/KMS + FFmpeg <code>AM21C10</code> DRMPRIME + Mesa Panfrost (<code>g52</code>)</td>
+                <td>PipeWire + WirePlumber + ALSA UCM2 (<code>UGOOS-AM6B-PLUS</code>)</td>
+                <td>
+                  <span class="badge b-green"><span class="badge-dot"></span>Active • CI Wired</span>
+                  <div class="feature-sub" style="margin-top:4px;"><code>.img.xz</code> via <code>ubuntu-24.04</code> CI</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="steps-panel">
+        <div class="steps-head">
+          <h3>Non-Destructive USB Boot &amp; Headless SSH Quick-Start</h3>
+          <span class="badge b-green"><span class="badge-dot"></span>Zero Internal eMMC Writes • Zero Baked CI SSH Keys</span>
+        </div>
+        <div class="steps-grid">
+          <div class="step-box">
+            <div class="step-title"><span class="step-num">1</span><span>Write Image to Removable USB</span></div>
+            <p>
+              Download a release <code>.img.xz</code> or <code>.img.gz</code> artifact (verified against <code>SHA256SUMS</code>) and write it to a USB flash drive or USB-attached microSD/SSD. Internal eMMC is never flashed.
+            </p>
+          </div>
+          <div class="step-box">
+            <div class="step-title"><span class="step-num">2</span><span>Optional: Drop In <code>/boot/authorized_keys</code></span></div>
+            <p>
+              Public CI images ship with zero pre-baked SSH keys. For headless SSH access, copy your OpenSSH public key file to <code>authorized_keys</code> on the FAT32 <code>/boot</code> partition before ejecting; <code>am6b-boot-ssh-key.service</code> installs it to <code>/root/.ssh/authorized_keys</code> (<code>0600</code>) prior to <code>sshd</code> startup.
+            </p>
+          </div>
+          <div class="step-box">
+            <div class="step-title"><span class="step-num">3</span><span>Boot via Stock <code>U-Boot 2015.01</code></span></div>
+            <p>
+              Insert the USB drive into the Ugoos AM6B+ and power on. (If the board has never enabled Amlogic USB multi-boot before, hold the recovery pin once during power-on.) Stock U-Boot's <code>bootfromusb</code> hook executes non-persistent <code>cfgload</code> / <code>s905_autoscript</code> in RAM without running <code>saveenv</code>.
+            </p>
+          </div>
+          <div class="step-box">
+            <div class="step-title"><span class="step-num">4</span><span>Instant Revert to Stock OS</span></div>
+            <p>
+              Because the internal eMMC bootloader, U-Boot environment, and partition layout stay untouched, powering off and unplugging the USB drive boots the original internal Android or CoreELEC installation immediately.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Live Silicon Results -->
     <section id="silicon-results">
       <div class="section-head">
         <div>
           <h2>Live Silicon Results on Ugoos AM6B+</h2>
           <p class="section-desc">
-            Measurements recorded directly on Ugoos AM6B+ silicon running mainline Linux <code>v7.2.11</code> from an Armbian Noble USB image, paired with an LG OLED display over HDMI. Live-measured hardware results are kept separate from queued physical AVR/RF checks; see the <a href="parity-matrix.html">Parity Matrix</a> for per-patch provenance.
+            Measurements recorded directly on Ugoos AM6B+ silicon running mainline Linux <code>v7.2.11</code> from an Armbian Noble USB image, paired with an LG OLED display over HDMI. Live-measured hardware results (<code>0001</code>–<code>0068</code>) are strictly separated from compiled patches queued for next live test (<code>0069</code>–<code>0074</code>); see the <a href="parity-matrix.html">Parity Matrix</a> for per-subsystem evidence.
           </p>
         </div>
       </div>
 
       <div class="mode-strip" aria-label="Verified display output modes">
         <div class="mode-strip-head">
-          <span>Verified Display &amp; Dynamic Metadata Modes (LG OLED Sink, Zero <code>dovi.ko</code>)</span>
-          <span class="badge b-green"><span class="badge-dot"></span>7 / 7 Live Visual PASS + P8.1 Bridge</span>
+          <span>Display &amp; Dynamic Metadata Modes (LG OLED Sink, Zero <code>dovi.ko</code>)</span>
+          <span class="badge b-green"><span class="badge-dot"></span>7 / 7 Live Visual PASS + Auto-DV / P8.1 Bridge</span>
         </div>
         <div class="mode-grid">
           <div class="mode-item">
-            <div class="mode-item-top"><span>1. TV-LED CMv2.9</span><span class="badge b-green">PASS</span></div>
+            <div class="mode-item-top"><span>1. TV-LED CMv2.9</span><span class="badge b-green">Live PASS</span></div>
             <div class="mode-item-sub">8-bit RGB 4:4:4 HDMI tunnel + Core 3 <code>GenerateOutputMd</code> + 12-byte Dolby VSIF</div>
           </div>
           <div class="mode-item">
-            <div class="mode-item-top"><span>2. TV-LED CMv4.0</span><span class="badge b-green">PASS</span></div>
+            <div class="mode-item-top"><span>2. TV-LED CMv4.0</span><span class="badge b-green">Live PASS</span></div>
             <div class="mode-item-sub">CMv4.0 L8/L9/L11 extension parsing + 82B/22-word <code>L254</code> output DM framing</div>
           </div>
           <div class="mode-item">
-            <div class="mode-item-top"><span>3. TV-LED + P7 FEL</span><span class="badge b-green">PASS</span></div>
+            <div class="mode-item-top"><span>3. TV-LED + P7 FEL</span><span class="badge b-green">Live PASS</span></div>
             <div class="mode-item-sub">4K BL (<code>VD1</code>) + 1080p EL (<code>VD2</code> <code>AFBCD1</code>) + Core 1A composer + 4K OSD @ 60 Hz</div>
           </div>
           <div class="mode-item">
-            <div class="mode-item-top"><span>4. LLDV-YUV422 4K60</span><span class="badge b-green">PASS</span></div>
+            <div class="mode-item-top"><span>4. LLDV-YUV422 4K60</span><span class="badge b-green">Live PASS</span></div>
             <div class="mode-item-sub">12-bit 4:2:2 <code>UYVY12_1X24</code> at 594 MHz (1.0&times; TMDS), VSVDB target-primary gamut</div>
           </div>
           <div class="mode-item">
-            <div class="mode-item-top"><span>5. LLDV + P7 FEL</span><span class="badge b-green">PASS</span></div>
+            <div class="mode-item-top"><span>5. LLDV + P7 FEL</span><span class="badge b-green">Live PASS</span></div>
             <div class="mode-item-sub">Dual-layer 4K BL + 1080p <code>VD2</code> FEL reconstruction into Player-LED 12-bit 4:2:2</div>
           </div>
           <div class="mode-item">
-            <div class="mode-item-top"><span>6. DV &rarr; HDR10</span><span class="badge b-green">PASS</span></div>
+            <div class="mode-item-top"><span>6. DV &rarr; HDR10</span><span class="badge b-green">Live PASS</span></div>
             <div class="mode-item-sub">PQ output mapping + CTA-861.3 BT.2020/D65 static DRM InfoFrame + BT.2020 AVI</div>
           </div>
           <div class="mode-item">
-            <div class="mode-item-top"><span>7. SDR Bypass &amp; Restore</span><span class="badge b-green">PASS</span></div>
+            <div class="mode-item-top"><span>7. SDR Bypass &amp; Restore</span><span class="badge b-green">Live PASS</span></div>
             <div class="mode-item-sub">Atomic Core 1A/2A/3 teardown &amp; VPP matrix/clip restore across DV&harr;SDR transitions</div>
           </div>
           <div class="mode-item">
-            <div class="mode-item-top"><span>HDR10+ &rarr; DV P8.1</span><span class="badge b-sky">Core + KMS</span></div>
+            <div class="mode-item-top"><span>HDR10+ &rarr; DV P8.1</span><span class="badge b-sky">0071 / 0073</span></div>
             <div class="mode-item-sub">Integer ST 2094-40 &rarr; CMv2.9 <code>L1</code>+<code>2&times;L2</code> synthesis for DV-only OLEDs; native <code>0x90848b</code> VSIF otherwise</div>
           </div>
         </div>
@@ -938,7 +1419,7 @@
               <tr>
                 <th>Subsystem</th>
                 <th>Mainline Driver / Stack</th>
-                <th>Verified Silicon Result</th>
+                <th>Silicon Measurement &amp; Verification Detail</th>
                 <th>Status</th>
               </tr>
             </thead>
@@ -954,30 +1435,30 @@
               </tr>
               <tr>
                 <td>
-                  <div class="feature-name">Dual-Instance 10-bit HEVC Decode</div>
-                  <div class="feature-sub">4K Base Layer + 1080p Profile 7 FEL</div>
+                  <div class="feature-name">Hardware Video Decode (<code>meson-vdec</code>)</div>
+                  <div class="feature-sub">Dual 10-bit HEVC + H.264/VP9/MPEG-2 + MPEG-4/H.263</div>
                 </td>
-                <td><code>meson-vdec</code> (<code>hevc_multi=1</code>) + <code>g12a_hevc_mmu.bin</code></td>
-                <td>Zero-copy 10-bit <code>V4L2_PIX_FMT_AM21C10</code> (<code>AM10</code>) and 8-bit <code>AM21C</code> scatter FBC export; time-sliced concurrent dual-stream 10-bit HEVC hardware decode verified with CRC stability.</td>
-                <td><span class="badge b-green"><span class="badge-dot"></span>Verified on Silicon</span></td>
+                <td><code>meson-vdec</code> (<code>hevc_multi=1</code>, <code>0062</code>/<code>0065</code>/<code>0072</code>/<code>0074</code>)</td>
+                <td>Live-verified zero-copy 10-bit <code>AM21C10</code> &amp; concurrent dual-stream 4K BL + 1080p FEL HEVC decode; in-band Auto-DV/FEL splitter (<code>0072</code>) and MPEG-4 Part 2 / H.263 <code>codec_mpeg4</code> (<code>0074</code>) compiled <code>W=1</code> clean.</td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>HEVC Dual Live • 0074 Built</span></td>
               </tr>
               <tr>
                 <td>
                   <div class="feature-name">eMMC 5.1 HS200 Storage</div>
                   <div class="feature-sub">32 GB internal eMMC (read-only benchmarked)</div>
                 </td>
-                <td><code>meson-gx-mmc</code> (200 MHz HS200, hard-IRQ descriptor chain)</td>
+                <td><code>meson-gx-mmc</code> (200 MHz HS200, hard-IRQ chain <code>0067</code>)</td>
                 <td><code>163 MB/s</code> sustained (512 MiB <code>O_DIRECT</code>) to <code>~165 MB/s</code> peak sequential read, up +129% from baseline mainline <code>71.3 MB/s</code> by completing 1024-block SG chains in hard-IRQ context.</td>
                 <td><span class="badge b-green"><span class="badge-dot"></span>Verified on Silicon</span></td>
               </tr>
               <tr>
                 <td>
                   <div class="feature-name">GPU &amp; Display Compositing</div>
-                  <div class="feature-sub">ARM Mali-G52 MP6 (<code>0x7212</code>)</div>
+                  <div class="feature-sub">ARM Mali-G52 MP6 (<code>0x7212</code>, Bifrost v7)</div>
                 </td>
-                <td><code>drm/panfrost</code> + Mesa Gallium (OpenGL ES 3.1 / GL 3.1)</td>
-                <td>Fixed 800 mV <code>vdd_ee</code> <code>mali-supply</code> binding eliminates regulator warnings; hardware AFBC and zero-copy DRM/KMS scanout active with <code>0</code> GPU faults.</td>
-                <td><span class="badge b-green"><span class="badge-dot"></span>Verified on Silicon</span></td>
+                <td><code>drm/panfrost</code> + Mesa Gallium (GLES 3.1 / GL 3.1)</td>
+                <td>Fixed 800 mV <code>vdd_ee</code> <code>mali-supply</code> binding eliminates regulator warnings; hardware AFBC and zero-copy DRM/KMS scanout active with <code>0</code> GPU faults. Upstream <code>panvk</code> Vulkan v7 audit active.</td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>GLES 3.1 Live • panvk Roadmap</span></td>
               </tr>
               <tr>
                 <td>
@@ -985,7 +1466,7 @@
                   <div class="feature-sub">4&times; Cortex-A73 @ 2.21 GHz + 2&times; Cortex-A53 @ 1.80 GHz</div>
                 </td>
                 <td><code>cpufreq-dt</code> + Energy Aware Scheduling + <code>amlogic_thermal</code></td>
-                <td>All 6 cores online with <code>sched_energy_aware=1</code> (<code>pd0: 0-1</code>, <code>pd1: 2-5</code>); 3-bit BJT thermal channel mask fix reads <code>32.3 &deg;C</code> CPU / <code>34.2 &deg;C</code> DDR idle cleanly.</td>
+                <td>All 6 cores online with <code>sched_energy_aware=1</code> (<code>pd0: 0-1</code>, <code>pd1: 2-5</code>); 3-bit BJT thermal channel mask fix (<code>0068</code>) reads <code>32.3 &deg;C</code> CPU / <code>34.2 &deg;C</code> DDR idle cleanly.</td>
                 <td><span class="badge b-green"><span class="badge-dot"></span>Verified on Silicon</span></td>
               </tr>
               <tr>
@@ -994,7 +1475,7 @@
                   <div class="feature-sub">LPCM 2ch–8ch, TrueHD/Atmos, DTS-HD MA, AC-3/E-AC-3</div>
                 </td>
                 <td><code>axg-sound-card</code> + <code>dw-hdmi-i2s-audio</code> + ALSA UCM2</td>
-                <td><code>UGOOS-AM6B-PLUS</code> ALSA card live-enumerates <code>HDMI1</code> (8ch LPCM), <code>HDMI2</code> (IEC958 + 8ch 192 kHz HBR bitstream passthrough via 4&times; I2S lanes), and <code>SPDIF</code> TOSLINK; AVR listening check queued.</td>
+                <td><code>UGOOS-AM6B-PLUS</code> ALSA card live-enumerates <code>HDMI1</code> (8ch LPCM), <code>HDMI2</code> (IEC958 + 8ch 192 kHz HBR bitstream passthrough via 4&times; I2S lanes), and <code>SPDIF</code> TOSLINK; physical AVR lock check queued.</td>
                 <td><span class="badge b-sky"><span class="badge-dot"></span>Probed • AVR Queued</span></td>
               </tr>
               <tr>
@@ -1002,7 +1483,7 @@
                   <div class="feature-name">ES8388 3.5 mm Analog Line-Out</div>
                   <div class="feature-sub">I2C <code>1-0010</code> codec + <code>GPIOAO_2</code> amp enable</div>
                 </td>
-                <td><code>snd-soc-es8328-i2c</code> + <code>simple-audio-amplifier</code></td>
+                <td><code>snd-soc-es8328-i2c</code> (<code>0069</code>) + <code>simple-audio-amplifier</code></td>
                 <td>Dynamic slave MCLK tolerance (<code>12.288</code> / <code>11.2896 MHz</code> across 48 / 44.1 kHz families) and ALSA UCM2 <code>Line</code> 0 dB DAC initialization wired; physical line-out listening check queued.</td>
                 <td><span class="badge b-sky"><span class="badge-dot"></span>Wired • Line Queued</span></td>
               </tr>
@@ -1030,13 +1511,13 @@
       </div>
     </section>
 
-    <!-- 3. Architecture -->
+    <!-- 4. Transparent Kernel Auto-DV / Auto-FEL Bridge -->
     <section id="architecture">
       <div class="section-head">
         <div>
-          <h2>Architecture: Transparent Kernel Auto-DV / Auto-FEL Bridge</h2>
+          <h2>Transparent Kernel Auto-DV / Auto-FEL Bridge (<code>0070</code>–<code>0073</code>)</h2>
           <p class="section-desc">
-            Dolby Vision RPU parsing, Profile 7 FEL second-layer HEVC decoding, and HDMI tunneling run inside the kernel along the <code>DMA-BUF</code> physical-address boundary. Stock Linux media stacks—Native Jellyfin + <code>mpv</code>, Kodi GBM, and PipeWire—play single-layer and Profile 7 FEL streams with zero Dolby Vision code in userspace, needing only generic FFmpeg V4L2-DRMPRIME 10-bit <code>AM21C10</code> buffer export.
+            Dolby Vision RPU parsing, Profile 7 FEL second-layer HEVC decoding, and HDMI tunneling operate inside the kernel along the <code>DMA-BUF</code> physical-address boundary. Stock Linux media players—Native Jellyfin + <code>mpv</code>, Kodi GBM, and PipeWire—play single-layer DV, Profile 7 FEL, and HDR10+ streams with zero Dolby Vision code in userspace. <a href="architecture.html">Read the full 74-patch architecture &amp; boot deep-dive &rarr;</a>
           </p>
         </div>
       </div>
@@ -1079,11 +1560,11 @@
 
             <!-- Stage 1: meson-vdec -->
             <rect x="30" y="236" width="280" height="124" rx="8" fill="var(--accent-soft)" stroke="var(--accent-border)" />
-            <text x="46" y="259" fill="var(--text)" font-size="13" font-weight="750">1. meson-vdec (hevc_multi=1)</text>
-            <text x="46" y="279" fill="var(--text-secondary)" font-size="11.5">In-band Annex-B NAL &amp; T.35 SEI scanner</text>
+            <text x="46" y="259" fill="var(--text)" font-size="13" font-weight="750">1. meson-vdec (0072, hevc_multi=1)</text>
+            <text x="46" y="279" fill="var(--text-secondary)" font-size="11.5">Single-pass Annex-B NAL &amp; T.35 splitter</text>
             <text x="46" y="298" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• BL -&gt; 4K 10-bit AM21C10 FBC</text>
-            <text x="46" y="317" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• FEL -&gt; internal el_sess 1080p</text>
-            <text x="46" y="336" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• MEL -&gt; RPU kept, EL skipped</text>
+            <text x="46" y="317" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• FEL -&gt; internal el_sess (20-slot)</text>
+            <text x="46" y="336" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• MEL -&gt; RPU kept, EL short-circuit</text>
 
             <!-- Stage 3: Stock Userspace Boxes -->
             <rect x="346" y="50" width="210" height="114" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
@@ -1106,19 +1587,19 @@
 
             <!-- Stage 2: meson-vdec-sideband -->
             <rect x="348" y="236" width="256" height="124" rx="8" fill="var(--violet-bg)" stroke="var(--violet-border)" />
-            <text x="364" y="259" fill="var(--text)" font-size="13" font-weight="750">2. meson-vdec-sideband</text>
-            <text x="364" y="279" fill="var(--text-secondary)" font-size="11.5">POC/PTS-ordered kernel registry</text>
+            <text x="364" y="259" fill="var(--text)" font-size="13" font-weight="750">2. meson-vdec-sideband (0070)</text>
+            <text x="364" y="279" fill="var(--text-secondary)" font-size="11.5">Lockstep POC/PTS kernel registry</text>
             <text x="364" y="298" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">Key: (bl_paddr, bl_size)</text>
-            <text x="364" y="317" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• Raw RPU / ST 2094-40 SEI</text>
-            <text x="364" y="336" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• Refcounted el_buf (FEL)</text>
+            <text x="364" y="317" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• Raw RPU / ST 2094-40 / MDCV</text>
+            <text x="364" y="336" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• Dual-kref el_buf (FEL CMA)</text>
 
             <!-- Arrow: meson-vdec -> sideband -->
             <path d="M 310 298 L 344 298" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrowAccent)" />
 
             <!-- Stage 4a: drm/meson -->
             <rect x="642" y="236" width="268" height="124" rx="8" fill="var(--green-bg)" stroke="var(--green-border)" />
-            <text x="658" y="259" fill="var(--text)" font-size="13" font-weight="750">3. drm/meson + dovi-core</text>
-            <text x="658" y="279" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• VD1 (BL) + shadow VD2 (AFBCD1 EL)</text>
+            <text x="658" y="259" fill="var(--text)" font-size="13" font-weight="750">3. drm/meson (0071, 0073)</text>
+            <text x="658" y="279" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• VD1 (BL) + VSYNC shadow VD2 EL</text>
             <text x="658" y="298" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• Core 1A ICtCp_DM + LUTs + Comp</text>
             <text x="658" y="317" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• Core 2A OSD1 • Core 3 (&lt;6us IRQ)</text>
             <text x="658" y="336" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• Sink-aware HDR10+ -&gt; DV P8.1</text>
@@ -1158,51 +1639,51 @@
         <div class="arch-stages">
           <div class="arch-stage">
             <div class="arch-stage-title">
-              <span>1. In-Band Split &amp; Internal FEL Decode</span>
-              <code>meson-vdec</code>
+              <span>1. In-Band Split &amp; Dual-Session FEL</span>
+              <code>0072</code>
             </div>
             <p>
-              With <code>hevc_multi=1</code>, <code>meson-vdec</code> parses Annex-B access units in-band for <code>UNSPEC62</code> RPUs, <code>UNSPEC63</code> Profile 7 EL NALs, and ST 2094-40 HDR10+ SEIs. MEL streams retain the RPU without spawning a second decoder; FEL streams transparently decode 1080p 10-bit residuals on an internal <code>el_sess</code> hardware context.
+              <code>meson-vdec</code> defaults to <code>hevc_multi=1</code> on G12A/G12B, splitting <code>UNSPEC62</code> RPUs, MakeMKV &amp; ETSI <code>UNSPEC63</code> EL NALs, and 16 KiB Prefix SEIs (<code>T.35</code>, <code>MDCV</code>, <code>CLL</code>). Profile 7 MEL short-circuits without spawning EL; FEL lazily opens an internal 20-slot <code>el_sess</code> and drains EOS in lockstep.
             </p>
           </div>
           <div class="arch-stage">
             <div class="arch-stage-title">
-              <span>2. Physical-Address Sideband Registry</span>
-              <code>DMA-BUF</code>
+              <span>2. Dual-Refcounted Sideband Registry</span>
+              <code>0070</code>
             </div>
             <p>
-              Built-in <code>meson-vdec-sideband</code> binds each decoded Base Layer buffer's physical address <code>(bl_paddr, bl_size)</code> to its POC/PTS-matched RPU, HDR10+ T.35 payload, and refcounted <code>el_buf</code>, avoiding custom V4L2 controls or DRM UAPI extensions in media players.
+              Built-in <code>meson-vdec-sideband</code> (under <code>CONFIG_MESON_CANVAS</code>) maps <code>(bl_paddr, bl_size)</code> in a 32-bucket hash table with dual <code>kref</code> lifetimes so EL CMA pages stay pinned through active <code>VD2</code> VSYNC scanout even across abrupt player seeks or <code>STREAMOFF</code>.
             </p>
           </div>
           <div class="arch-stage">
             <div class="arch-stage-title">
-              <span>3. Stock Userspace Media Stack</span>
+              <span>3. Zero-DV Userspace Media Stack</span>
               <code>FFmpeg / mpv / Kodi</code>
             </div>
             <p>
-              A small generic FFmpeg <code>v4l2_m2m</code> patch exports 10-bit <code>V4L2_PIX_FMT_AM21C10</code> buffers as <code>AV_PIX_FMT_DRM_PRIME</code> (<code>DRM_FORMAT_YUV420_10BIT</code> + scatter FBC). Unmodified <code>mpv</code>, Native Jellyfin, and Kodi flip <code>VD1</code> video frames while Panfrost composites 4K UI on <code>OSD1</code> and PipeWire routes UCM2 audio.
+              <code>S922X-J/ffmpeg</code> exports 10-bit <code>AM21C10</code> buffers via <code>VIDIOC_EXPBUF</code> as <code>AV_PIX_FMT_DRM_PRIME</code>. Stock <code>mpv</code>, Native Jellyfin, and Kodi flip <code>VD1</code> video frames while Panfrost composites 4K UI on <code>OSD1</code> and PipeWire/ALSA routes UCM2 audio.
             </p>
           </div>
           <div class="arch-stage">
             <div class="arch-stage-title">
-              <span>4. Atomic KMS Match &amp; Sink Negotiation</span>
-              <code>drm/meson + dw-hdmi</code>
+              <span>4. Atomic KMS Match &amp; VSYNC Latch</span>
+              <code>0071, 0073</code>
             </div>
             <p>
-              On atomic commit, <code>drm/meson</code> resolves <code>VD1</code> in the sideband registry, shadow-programs <code>VD2</code> (<code>AFBCD1</code>) for FEL, parses the sink EDID VSVDB (auto-converting HDR10+ to DV Profile 8.1 on DV-only OLEDs), runs fixed-point Display Management on Core 1A/2A/3, and drives every-frame Dolby VSIF over <code>dw-hdmi</code>.
+              <code>drm/meson</code> pins <code>sideband_meta</code> on <code>VD1</code>, auto-promotes <code>allow_modeset</code> with 3-frame seek hysteresis, VSYNC-latches shadow <code>VD2</code> <code>AFBCD1</code> enable/disable, converts HDR10+ to CMv2.9 P8.1 on DV-only sinks, and drives Core 1A/2A/3 + every-frame <code>dw-hdmi</code> VSIF.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Repositories & Distro Roadmap -->
-    <section id="repositories">
+    <!-- 5. Upstream Submission Tracker & Clean-Room Ethos -->
+    <section id="upstream">
       <div class="section-head">
         <div>
-          <h2>Repositories &amp; Distribution Roadmap</h2>
+          <h2>Upstream Submission Tracker &amp; Clean-Room Ethos</h2>
           <p class="section-desc">
-            All source trees, clean-room specifications, userspace enablement patches, and distribution build targets are published under the <a href="https://github.com/S922X-J" target="_blank" rel="noopener"><code>github.com/S922X-J</code></a> organization.
+            Generic Amlogic G12B / S922X-J fixes, ALSA UCM2 routing, V4L2-DRMPRIME buffer export, and Bifrost v7 Vulkan conformance work are isolated into upstream-formatted tracks compliant with <code>Documentation/process/submitting-patches.rst</code> and <code>coding-assistants.rst</code>.
           </p>
         </div>
       </div>
@@ -1212,99 +1693,78 @@
           <table>
             <thead>
               <tr>
-                <th>Repository</th>
-                <th>Status</th>
-                <th>Component / Stack</th>
-                <th>Scope &amp; Deliverables</th>
+                <th>Upstream Target</th>
+                <th>Subsystem / Files</th>
+                <th>Technical Change</th>
+                <th>Verification &amp; Status</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>
-                  <a class="repo-link" href="https://github.com/S922X-J/linux" target="_blank" rel="noopener">S922X-J/linux</a>
+                  <div class="feature-name"><code>linux-pm</code></div>
+                  <div class="feature-sub">Linux Thermal Subsystem</div>
                 </td>
-                <td><span class="badge b-green"><span class="badge-dot"></span>Active</span></td>
-                <td>Mainline Linux <code>v7.2+</code> (<code>GPL-2.0-only</code>)</td>
-                <td>Full kernel source tree for Amlogic S922X-J / Ugoos AM6B+: <code>drm/meson</code> clean-room Dolby Vision &amp; <code>VD2</code> <code>AFBCD1</code> FEL, <code>meson-vdec</code> 10-bit <code>AM21C10</code> &amp; <code>hevc_multi</code>, Auto-DV/FEL sideband bridge, <code>dw-hdmi</code> dynamic VSIF &amp; 8ch HBR audio, <code>meson-gx-mmc</code> HS200, <code>es8328</code>, and <code>amlogic_thermal</code>.</td>
+                <td><code>drivers/thermal/amlogic_thermal.c</code> (<code>0068</code>)</td>
+                <td>Fix 3-bit BJT TSENSOR channel mask truncation on G12A/G12B CPU and DDR thermal zones.</td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>Kit Staged • Live Verified (32.3 &deg;C)</span></td>
               </tr>
               <tr>
                 <td>
-                  <a class="repo-link" href="https://github.com/S922X-J/dovi-core" target="_blank" rel="noopener">S922X-J/dovi-core</a>
+                  <div class="feature-name"><code>linux-mmc</code></div>
+                  <div class="feature-sub">Linux MMC / SDHCI</div>
                 </td>
-                <td><span class="badge b-green"><span class="badge-dot"></span>Active</span></td>
-                <td>C11 + <code>#![no_std]</code> Rust + 4-Part Spec (<code>GPL-2.0-only OR MIT</code>)</td>
-                <td>Clean-room Dolby Vision RPU parser, composer solver, fixed-point Display Management (<code>ICtCp_DM</code>, 2%/4% LMS crosstalk, 3D/1D LUTs, <code>GenerateOutputMd</code>), VSVDB/VSIF/DRM InfoFrame builders, integer ST 2094-40 HDR10+&rarr;DV P8.1 converter, and the 4-part open G12A/G12B hardware specification.</td>
+                <td><code>drivers/mmc/host/meson-gx-mmc.c</code> (<code>0067</code>)</td>
+                <td>Complete multi-block scatter-gather descriptor chains in hard-IRQ context with <code>max_blk_count = 1024</code> for HS200 throughput.</td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>Kit Staged • Live Verified (165 MB/s)</span></td>
               </tr>
               <tr>
                 <td>
-                  <a class="repo-link" href="https://github.com/S922X-J/linux-ugoos-am6b" target="_blank" rel="noopener">S922X-J/linux-ugoos-am6b</a>
+                  <div class="feature-name"><code>linux-sound</code></div>
+                  <div class="feature-sub">ALSA SoC Codecs (ASoC)</div>
                 </td>
-                <td><span class="badge b-green"><span class="badge-dot"></span>Active</span></td>
-                <td>Integration Patch Queue, Test Tools &amp; Upstream Kits</td>
-                <td>Ordered zero-fuzz patch series, 682-register hardware verification oracle (<code>hw-reg-oracle.py</code>), standalone KMS/V4L2 validation utilities (<code>dovi-fel-play</code>, <code>dovi-drm-test</code>, <code>vdec-test</code>, <code>am6b-hw-probe</code>), opt-in Native Jellyfin kiosk overlay, and LKML/ALSA upstream submission kits.</td>
+                <td><code>sound/soc/codecs/es8328.c</code> (<code>0069</code>)</td>
+                <td>Allow dynamic slave MCLK switching across 48 kHz (<code>12.288 MHz</code>) and 44.1 kHz (<code>11.2896 MHz</code>) sample-rate families on ES8328/ES8388.</td>
+                <td><span class="badge b-sky"><span class="badge-dot"></span>Kit Staged • Line Check Queued</span></td>
               </tr>
               <tr>
                 <td>
-                  <a class="repo-link" href="https://github.com/S922X-J/armbian-build" target="_blank" rel="noopener">S922X-J/armbian-build</a>
+                  <div class="feature-name"><code>linux-amlogic</code></div>
+                  <div class="feature-sub">ARM64 Amlogic DTS &amp; PWM</div>
                 </td>
-                <td><span class="badge b-green"><span class="badge-dot"></span>Active</span></td>
-                <td>Armbian Noble 24.04 ARM64 Board Support</td>
-                <td>Board configuration (<code>ugoos-am6b-plus</code>) producing bootable external USB images running mainline Linux <code>v7.2+</code> via stock Amlogic <code>U-Boot 2015.01</code> <code>s905_autoscript</code> without modifying internal eMMC.</td>
+                <td><code>meson-g12b-ugoos-am6b*.dts*</code>, <code>pwm-meson.c</code></td>
+                <td>Ugoos AM6B+ device tree: fixed 800 mV <code>mali-supply</code>, EAS power coefficients, <code>ao-cecb</code>, <code>meson-ir</code>, <code>axg-sound-card</code>, ES8388 + <code>GPIOAO_2</code> amp, and SDIO IRQ.</td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>Kit Staged • Core DTS Live Verified</span></td>
               </tr>
               <tr>
                 <td>
-                  <a class="repo-link" href="https://github.com/S922X-J/ffmpeg" target="_blank" rel="noopener">S922X-J/ffmpeg</a>
+                  <div class="feature-name"><code>alsa-ucm-conf</code></div>
+                  <div class="feature-sub"><code>alsa-project/alsa-ucm-conf</code></div>
                 </td>
-                <td><span class="badge b-green"><span class="badge-dot"></span>Active</span></td>
-                <td>FFmpeg V4L2 M2M DRMPRIME + Amlogic FBC</td>
-                <td>Generic <code>libavcodec/v4l2_m2m</code> zero-copy <code>VIDIOC_EXPBUF</code> <code>AV_PIX_FMT_DRM_PRIME</code> export mapping 10-bit <code>V4L2_PIX_FMT_AM21C10</code> and 8-bit <code>AM21C</code> to <code>DRM_FORMAT_MOD_AMLOGIC_FBC</code> (zero Dolby Vision-specific code).</td>
+                <td><code>ucm2/Amlogic/axg-sound-card/</code></td>
+                <td><code>Syntax 4</code> UCM2 profile for <code>UGOOS-AM6B-PLUS</code> exposing <code>HDMI1</code> LPCM, <code>HDMI2</code> IEC958/HBR, <code>SPDIF</code> TOSLINK, and <code>Line</code> ES8388 0 dB init.</td>
+                <td><span class="badge b-sky"><span class="badge-dot"></span>Active in <code>S922X-J/alsa-ucm-conf</code></span></td>
               </tr>
               <tr>
                 <td>
-                  <a class="repo-link" href="https://github.com/S922X-J/alsa-ucm-conf" target="_blank" rel="noopener">S922X-J/alsa-ucm-conf</a>
+                  <div class="feature-name"><code>FFmpeg</code></div>
+                  <div class="feature-sub"><code>libavcodec/v4l2_m2m*</code></div>
                 </td>
-                <td><span class="badge b-green"><span class="badge-dot"></span>Active</span></td>
-                <td>ALSA Use Case Manager (<code>Syntax 4</code>, <code>BSD-3-Clause</code>)</td>
-                <td>Upstream-formatted ALSA UCM2 profile for <code>UGOOS-AM6B-PLUS</code> (<code>axg-sound-card</code>) exposing <code>HDMI1</code> LPCM, <code>HDMI2</code> IEC958/HBR passthrough, <code>SPDIF</code> optical TOSLINK, and <code>Line</code> ES8388 3.5 mm analog output to PipeWire and WirePlumber.</td>
+                <td><code>v4l2_m2m_dec.c</code>, <code>v4l2_buffers.c</code>, <code>v4l2_fmt.c</code></td>
+                <td>Zero-copy <code>AV_PIX_FMT_DRM_PRIME</code> export via <code>VIDIOC_EXPBUF</code> plus Amlogic 10-bit <code>AM21C10</code> / 8-bit <code>AM21C</code> scatter FBC modifier mapping and compose crop.</td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>Active in <code>S922X-J/ffmpeg</code></span></td>
               </tr>
               <tr>
                 <td>
-                  <a class="repo-link" href="https://github.com/S922X-J/S922X-J.github.io" target="_blank" rel="noopener">S922X-J/S922X-J.github.io</a>
+                  <div class="feature-name"><code>Mesa</code> &amp; <code>dri-devel</code></div>
+                  <div class="feature-sub"><code>panvk</code> v7 + <code>drm/panfrost</code> + <code>drm/meson</code></div>
                 </td>
-                <td><span class="badge b-green"><span class="badge-dot"></span>Active</span></td>
-                <td>Static Documentation &amp; Parity Matrix</td>
-                <td>Zero-dependency static HTML/CSS engineering site hosting this overview and the interactive subsystem, licensing, and binary blob verification matrix at <code>s922x-j.github.io</code>.</td>
-              </tr>
-              <tr>
-                <td>
-                  <a class="repo-link" href="https://github.com/S922X-J/LibreELEC.tv" target="_blank" rel="noopener">S922X-J/LibreELEC.tv</a>
-                </td>
-                <td><span class="badge b-amber"><span class="badge-dot"></span>Planned</span></td>
-                <td>Mainline <code>AMLGX</code> Kodi GBM Appliance</td>
-                <td>Planned LibreELEC <code>AMLGX</code> appliance target combining the <code>S922X-J/linux</code> kernel, <code>S922X-J/ffmpeg</code> <code>AM21C10</code> DRMPRIME export, and <code>alsa-ucm-conf</code> underneath unmodified Kodi GBM.</td>
-              </tr>
-              <tr>
-                <td>
-                  <a class="repo-link" href="https://github.com/S922X-J/buildroot" target="_blank" rel="noopener">S922X-J/buildroot</a>
-                </td>
-                <td><span class="badge b-amber"><span class="badge-dot"></span>Planned</span></td>
-                <td>Minimal Embedded HTPC / Jellyfin Rootfs</td>
-                <td>Planned minimal fast-booting embedded image target packaging mainline Linux <code>v7.2+</code>, Mesa Panfrost, PipeWire, <code>mpv</code>, and Native Jellyfin playback for Ugoos AM6B+.</td>
+                <td>Mesa 26.3+ <code>panvk</code> JM v7, <code>panfrost_gem.c</code>, <code>meson_osd_afbcd.c</code></td>
+                <td>Bifrost v7 (<code>Mali-G52 MP6</code>, <code>0x7212</code>) Vulkan 1.3 enablement: split-SoC CMA scanout BOs (<code>PANFROST_BO_CONTIG</code>), 10-bit <code>ABGR2101010</code> <code>OSD1</code> into Core 2A, native timeline syncobjs, <code>VK_KHR_push_descriptor</code>, and <code>deqp-vk</code> 1.3 CTS.</td>
+                <td><span class="badge b-amber"><span class="badge-dot"></span>Roadmap Complete • Kernel Enablers In Progress</span></td>
               </tr>
             </tbody>
           </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Clean-Room & Upstream Linux Ethos -->
-    <section id="ethos">
-      <div class="section-head">
-        <div>
-          <h2>Clean-Room Engineering &amp; Upstream Linux Ethos</h2>
-          <p class="section-desc">
-            Hardware behavior is documented as an explicit register-and-bitstream specification, reimplemented from scratch in auditable C11 and safe Rust, and partitioned so generic SoC fixes return to upstream Linux and ALSA maintainers.
-          </p>
         </div>
       </div>
 
@@ -1315,40 +1775,36 @@
             <span class="badge b-green">Zero Vendor Code</span>
           </h3>
           <p>
-            <code>dovi-core</code> implements RPU bitstream parsing, BL+EL composer polynomial/MMR solving, fixed-point Display Management, HDMI tunneling metadata generation, and ST 2094-40 HDR10+&rarr;DV P8.1 conversion in standalone C11 and <code>#![no_std]</code>, <code>#![forbid(unsafe_code)]</code> Rust under <code>GPL-2.0-only OR MIT</code>.
+            <code>S922X-J/dovi-core</code> implements RPU parsing, BL+EL composer polynomial/MMR solving, fixed-point Display Management, HDMI tunneling metadata generation, and ST 2094-40 HDR10+&rarr;DV P8.1 conversion in standalone C11 and <code>#![no_std]</code>, <code>#![forbid(unsafe_code)]</code> Rust under <code>GPL-2.0-only OR MIT</code>.
           </p>
           <p>
-            Hardware register contracts are documented in a 4-part open specification (<code>docs/spec/01..04</code>) and cross-checked against a 682-register hardware oracle and live LG OLED HDMI output.
+            All undocumented G12A/G12B VPU contracts are published in a 4-part open specification (<code>docs/spec/01..04</code>) and verified against a 682-register hardware oracle and live LG OLED output.
           </p>
         </div>
 
         <div class="analysis-card callout-info">
           <h3>
-            <span>Upstream LKML &amp; ALSA Submissions</span>
-            <span class="badge b-sky">5 Subsystem Kits</span>
+            <span>Kernel Provenance &amp; DCO Discipline</span>
+            <span class="badge b-sky">coding-assistants.rst</span>
           </h3>
           <p>
-            General Amlogic G12B / S922X-J fixes are separated into standalone upstream patch series formatted per <code>Documentation/process/submitting-patches.rst</code> and <code>coding-assistants.rst</code>:
+            Every patch in the 74-patch <code>S922X-J/linux</code> series applies at zero fuzz against upstream <code>v7.2.11</code>, passes <code>checkpatch.pl --strict</code> and GCC <code>W=1</code> with zero warnings, and carries explicit SPDX license identifiers.
           </p>
-          <ul>
-            <li><code>linux-pm</code> — <code>amlogic_thermal</code> 3-bit BJT TSENSOR channel mask fix</li>
-            <li><code>linux-mmc</code> — <code>meson-gx-mmc</code> hard-IRQ descriptor-chain HS200 throughput</li>
-            <li><code>linux-sound</code> — <code>es8328</code> dynamic slave MCLK across 44.1 / 48 kHz families</li>
-            <li><code>linux-amlogic</code> — W400 / Ugoos AM6B+ device tree &amp; <code>pwm-meson</code> bindings</li>
-            <li><code>alsa-ucm-conf</code> — <code>UGOOS-AM6B-PLUS</code> <code>axg-sound-card</code> UCM2 profile</li>
-          </ul>
+          <p>
+            Commits follow upstream Linux <code>Documentation/process/coding-assistants.rst</code> and <code>generated-content.rst</code>: human-only DCO sign-offs, accurate <code>Assisted-by:</code> trailers, and zero committed vendor binaries.
+          </p>
         </div>
 
         <div class="analysis-card callout-violet">
           <h3>
-            <span>Non-Destructive USB Boot Architecture</span>
-            <span class="badge b-violet">eMMC Untouched</span>
+            <span>Reproducible CI &amp; Non-Destructive Boot</span>
+            <span class="badge b-violet">SHA256 Verified</span>
           </h3>
           <p>
-            All testing and daily operation run from external USB flash or SSD media booted via the factory Amlogic <code>U-Boot 2015.01</code> <code>bootfromusb</code> hook (<code>s905_autoscript</code> / <code>cfgload</code>).
+            <code>armbian-build</code>, <code>LibreELEC.tv</code>, and <code>buildroot</code> build flashable USB images on dedicated public GitHub Actions runners with zero baked credentials and published <code>SHA256SUMS</code>.
           </p>
           <p>
-            No bootloader replacement, eMMC flashing, or partition changes are required. Removing the USB drive returns the Ugoos AM6B+ immediately to its existing internal Android or CoreELEC installation.
+            Stock Amlogic <code>U-Boot 2015.01</code> boots external media in RAM via <code>cfgload</code> without modifying internal eMMC partitions or U-Boot environment variables.
           </p>
         </div>
       </div>
@@ -1356,18 +1812,14 @@
 
     <footer>
       <div>
-        <strong>Organization &amp; Source Trees:</strong>
-        <a href="https://github.com/S922X-J" target="_blank" rel="noopener"><code>github.com/S922X-J</code></a> &bull;
-        <a href="https://github.com/S922X-J/linux" target="_blank" rel="noopener"><code>linux</code></a> &bull;
-        <a href="https://github.com/S922X-J/dovi-core" target="_blank" rel="noopener"><code>dovi-core</code></a> &bull;
-        <a href="https://github.com/S922X-J/linux-ugoos-am6b" target="_blank" rel="noopener"><code>linux-ugoos-am6b</code></a> &bull;
-        <a href="https://github.com/S922X-J/armbian-build" target="_blank" rel="noopener"><code>armbian-build</code></a> &bull;
-        <a href="https://github.com/S922X-J/ffmpeg" target="_blank" rel="noopener"><code>ffmpeg</code></a> &bull;
-        <a href="https://github.com/S922X-J/alsa-ucm-conf" target="_blank" rel="noopener"><code>alsa-ucm-conf</code></a> &bull;
-        <a href="parity-matrix.html">Full Subsystem &amp; Blob Parity Matrix</a>
+        <strong>Pages &amp; Repositories:</strong>
+        <a href="index.html">Ecosystem Overview</a> &bull;
+        <a href="architecture.html">74-Patch Architecture &amp; Boot Deep-Dive</a> &bull;
+        <a href="parity-matrix.html">Subsystem &amp; Blob Parity Matrix</a> &bull;
+        <a href="https://github.com/S922X-J" target="_blank" rel="noopener"><code>github.com/S922X-J</code></a> (<a href="https://github.com/S922X-J/linux" target="_blank" rel="noopener"><code>linux</code></a>, <a href="https://github.com/S922X-J/dovi-core" target="_blank" rel="noopener"><code>dovi-core</code></a>, <a href="https://github.com/S922X-J/linux-ugoos-am6b" target="_blank" rel="noopener"><code>linux-ugoos-am6b</code></a>, <a href="https://github.com/S922X-J/armbian-build" target="_blank" rel="noopener"><code>armbian-build</code></a>, <a href="https://github.com/S922X-J/LibreELEC.tv" target="_blank" rel="noopener"><code>LibreELEC.tv</code></a>, <a href="https://github.com/S922X-J/buildroot" target="_blank" rel="noopener"><code>buildroot</code></a>, <a href="https://github.com/S922X-J/ffmpeg" target="_blank" rel="noopener"><code>ffmpeg</code></a>, <a href="https://github.com/S922X-J/alsa-ucm-conf" target="_blank" rel="noopener"><code>alsa-ucm-conf</code></a>)
       </div>
       <div>
-        <strong>Verification Policy:</strong> Directly observed Ugoos AM6B+ silicon measurements and LG OLED visual captures on mainline Linux <code>v7.2.11</code> are reported separately from queued physical AVR/RF checks and planned distribution packaging targets.
+        <strong>Verification Policy:</strong> Directly observed Ugoos AM6B+ silicon measurements and LG OLED visual captures (<code>0001</code>–<code>0068</code>) are reported separately from compiled/verified patches queued for next live hardware pass (<code>0069</code>–<code>0074</code>) and planned upstream Mesa <code>panvk</code> work.
       </div>
     </footer>
   </main>

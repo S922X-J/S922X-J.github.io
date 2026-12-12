@@ -1115,7 +1115,8 @@
         <span class="brand-tag">v7.2+ • Ugoos AM6B+</span>
       </a>
       <nav class="nav-links" aria-label="Site navigation">
-        <a href="index.html" class="page-tab">&larr; Overview</a>
+        <a href="index.html" class="page-tab">Overview</a>
+        <a href="architecture.html" class="page-tab">Architecture &amp; Boot</a>
         <a href="parity-matrix.html" class="page-tab active" aria-current="page">Parity Matrix</a>
         <span class="pill-divider" aria-hidden="true"></span>
         <a href="#overview">Summary</a>
@@ -1138,13 +1139,13 @@
     <div class="hero" id="overview">
       <h1>Mainline Linux Status, Feature Parity &amp; Blob Verification Matrix</h1>
       <p class="hero-sub">
-        Factual engineering snapshot comparing vendor CoreELEC (21.x Amlogic-ng <code>4.9.269</code> / 22.0-Piers Amlogic-no <code>5.15.196</code>) against the mainline Linux <code>v7.2.11</code> port (68-patch series <code>0001</code>–<code>0068</code>, all 68 zero-fuzz &amp; audit CLEAN) and clean-room Dolby Vision engine (<code>dovi-ko-reverse-eng</code>) for the <strong>Ugoos AM6B+</strong> (Amlogic S922X-J / G12B). Directly observed live-silicon results are strictly separated from pending hardware/build verification gates.
+        Factual engineering snapshot comparing vendor CoreELEC (21.x Amlogic-ng <code>4.9.269</code> / 22.0-Piers Amlogic-no <code>5.15.196</code>) against the mainline Linux <code>v7.2.11</code> port (74-patch series <code>0001</code>–<code>0074</code>, all 74 zero-fuzz &amp; <code>W=1</code> / <code>checkpatch --strict</code> CLEAN; <code>0001</code>–<code>0068</code> live-verified on silicon) and clean-room Dolby Vision engine (<code>S922X-J/dovi-core</code>) for the <strong>Ugoos AM6B+</strong> (Amlogic S922X-J / G12B). Directly observed live-silicon results are strictly separated from pending hardware/build verification gates.
       </p>
       <div class="meta-strip">
-        <span class="meta-chip"><strong>Kernel Baseline:</strong> Linux v7.2.11 (68 patches: <code>0001</code>–<code>0068</code>)</span>
-        <span class="meta-chip"><strong>Live Hardware State:</strong> <strong>Mainline v7.2.11 LIVE on AM6B+</strong> (Armbian Noble USB + Full LG OLED DV/FEL/HDR10 PASS)</span>
-        <span class="meta-chip"><strong>HW Milestones:</strong> TV-LED+FEL + LLDV+FEL PASS • eMMC HS200 <code>163 MB/s</code> (+129%) • EAS + Panfrost + VDEC dual 10-bit <code>AM10</code> PASS</span>
-        <span class="meta-chip"><strong>Audit Status:</strong> <code>0001</code>–<code>0068</code> built &amp; verified CLEAN • 100% commits redistributable</span>
+        <span class="meta-chip"><strong>Kernel Baseline:</strong> Linux v7.2.11 (74 patches: <code>0001</code>–<code>0074</code>)</span>
+        <span class="meta-chip"><strong>Live Hardware State:</strong> <strong>Mainline v7.2.11 LIVE on AM6B+</strong> (<code>0001</code>–<code>0068</code> Armbian USB + 7/7 LG OLED DV/FEL/HDR10 PASS)</span>
+        <span class="meta-chip"><strong>New in <code>0069</code>–<code>0074</code>:</strong> ES8388 slave MCLK • Auto-DV / Auto-FEL / HDR10+&rarr;P8.1 sideband bridge • MPEG-4/H.263 decode</span>
+        <span class="meta-chip"><strong>Audit Status:</strong> <code>0001</code>–<code>0074</code> built &amp; verified CLEAN • 100% commits redistributable</span>
       </div>
     </div>
 
@@ -1184,9 +1185,9 @@
 
       <div class="kpi-card kpi-accent-green">
         <div class="kpi-label">Review &amp; Build Verification</div>
-        <div class="kpi-value">68 / 68 <span class="kpi-denom">CLEAN</span></div>
+        <div class="kpi-value">74 / 74 <span class="kpi-denom">CLEAN</span></div>
         <div class="kpi-detail">
-          <code>0001</code>–<code>0068</code> zero-fuzz apply, <code>checkpatch --strict</code> 0 style errors, <code>W=1</code> 0w, <code>CHECK_DTBS=y</code> 0w, and booted live on Armbian Noble USB (<code>0003</code> EAS/<code>mali-supply</code>, <code>0067</code> eMMC <code>163 MB/s</code>, <code>0068</code> thermal verified).
+          <code>0001</code>–<code>0074</code> zero-fuzz apply, <code>checkpatch --strict</code> 0 style errors, <code>W=1</code> 0w, <code>CHECK_DTBS=y</code> 0w; <code>0001</code>–<code>0068</code> booted live on Armbian Noble USB and <code>0069</code>–<code>0074</code> queued for next live pass.
         </div>
       </div>
     </div>
@@ -1238,18 +1239,18 @@
         </div>
       </div>
       <p class="license-footnote">
-        <strong>Factual copyright/patent &amp; release hygiene note:</strong> Open-source copyright licensing does not independently grant third-party format patent licenses (same posture as FFmpeg, <code>libdovi</code>, and upstream <code>drm/meson</code>). Adding top-level <code>LICENSE</code> files and SPDX headers on helper Python scripts/tests are minor hygiene items before public release.
+        <strong>Factual copyright/patent &amp; release hygiene note:</strong> Open-source copyright licensing does not independently grant third-party format patent licenses (same posture as FFmpeg, <code>libdovi</code>, and upstream <code>drm/meson</code>). Top-level <code>LICENSE</code> files and <code>SPDX-License-Identifier</code> headers are present across all source, script, and test files.
       </p>
     </div>
 
     <!-- Verified Fix-Wave Status Detail -->
-    <div class="wave-banner" role="region" aria-label="68-patch series verification status">
+    <div class="wave-banner" role="region" aria-label="74-patch series verification status">
       <div class="wave-header">
         <div class="wave-title">
-          <span class="badge b-green"><span class="badge-dot"></span>68/68 Live &amp; Clean</span>
-          <span>68-Patch Series (<code>0001</code>–<code>0068</code>) — Zero-Fuzz, Audited &amp; Live-Verified on Silicon</span>
+          <span class="badge b-green"><span class="badge-dot"></span>74/74 Zero-Fuzz &amp; Clean</span>
+          <span>74-Patch Series (<code>0001</code>–<code>0074</code>) — <code>0001</code>–<code>0068</code> Live-Verified on Silicon + <code>0069</code>–<code>0074</code> Auto-DV/FEL &amp; MPEG-4 Built</span>
         </div>
-        <span style="font-size:12px;color:var(--text-muted);">68/68 zero-fuzz apply • checkpatch --strict 0 style errors • W=1 0w &amp; CHECK_DTBS=y PASS • Booted live on Armbian Noble USB (112 GB auto-resized)</span>
+        <span style="font-size:12px;color:var(--text-muted);">74/74 zero-fuzz apply • checkpatch --strict 0 style errors • W=1 0w &amp; CHECK_DTBS=y PASS • Booted live on Armbian Noble USB (112 GB auto-resized)</span>
       </div>
       <div class="wave-tracks">
         <div class="wave-track">
@@ -3036,15 +3037,14 @@
     <footer>
       <div>
         <strong>Navigation &amp; Organization:</strong>
-        <a href="index.html">&larr; S922X-J Project Overview</a> &bull;
-        <a href="https://github.com/S922X-J" target="_blank" rel="noopener"><code>github.com/S922X-J</code></a> &bull;
-        <a href="https://github.com/S922X-J/linux" target="_blank" rel="noopener"><code>S922X-J/linux</code></a> &bull;
-        <a href="https://github.com/S922X-J/dovi-core" target="_blank" rel="noopener"><code>S922X-J/dovi-core</code></a> &bull;
-        <a href="https://github.com/S922X-J/linux-ugoos-am6b" target="_blank" rel="noopener"><code>S922X-J/linux-ugoos-am6b</code></a>
+        <a href="index.html">&larr; Ecosystem Overview</a> &bull;
+        <a href="architecture.html">74-Patch Architecture &amp; Boot Deep-Dive</a> &bull;
+        <a href="parity-matrix.html">Subsystem &amp; Blob Parity Matrix</a> &bull;
+        <a href="https://github.com/S922X-J" target="_blank" rel="noopener"><code>github.com/S922X-J</code></a> (<a href="https://github.com/S922X-J/linux" target="_blank" rel="noopener"><code>linux</code></a>, <a href="https://github.com/S922X-J/dovi-core" target="_blank" rel="noopener"><code>dovi-core</code></a>, <a href="https://github.com/S922X-J/linux-ugoos-am6b" target="_blank" rel="noopener"><code>linux-ugoos-am6b</code></a>, <a href="https://github.com/S922X-J/armbian-build" target="_blank" rel="noopener"><code>armbian-build</code></a>, <a href="https://github.com/S922X-J/LibreELEC.tv" target="_blank" rel="noopener"><code>LibreELEC.tv</code></a>)
       </div>
       <div>
         <strong>Grounding Sources:</strong>
-        <code>linux-ugoos-am6b/README.md</code>, <code>patches/linux/series</code> (<code>0001</code>–<code>0068</code> on Linux <code>v7.2.11</code>), <code>patches/armbian/</code> + <code>scripts/build-armbian-am6b.sh</code> (pinned <code>armbian/</code> submodule), <code>configs/am6b-plus.fragment</code>, <code>scripts/hw-reg-oracle.py</code> (682-reg CoreELEC Golden Oracle), <code>scripts/hw-verify.sh</code>, <code>tools/{dovi-fel-play,dovi-drm-test,vdec-test,am6b-hw-probe}.c</code>, <code>dovi-ko-reverse-eng</code> (C11 + Rust <code>no_std</code> + <code>docs/spec/</code>), and S922X-J / AM6B+ Gap Analysis (<code>#224</code>).
+        <code>linux-ugoos-am6b/README.md</code>, <code>patches/linux/series</code> (<code>0001</code>–<code>0074</code> on Linux <code>v7.2.11</code>), <code>patches/{armbian,ffmpeg,libreelec,buildroot}/</code>, <code>configs/am6b-plus.fragment</code>, <code>scripts/hw-reg-oracle.py</code> (682-reg CoreELEC Golden Oracle), <code>scripts/hw-verify.sh</code>, <code>tools/{dovi-fel-play,dovi-drm-test,vdec-test,am6b-hw-probe}.c</code>, and <code>S922X-J/dovi-core</code> (C11 + Rust <code>#![no_std]</code> + 4-part open specification).
       </div>
       <div>
         <strong>Verification Policy:</strong> Directly observed live AM6B+ silicon &amp; LG OLED visual results (Armbian Noble USB headless boot, <code>0067</code> eMMC HS200 <code>163 MB/s</code>, <code>0003</code> EAS &amp; Panfrost <code>mali-supply</code>, <code>0068</code> thermal, <code>rc-khadas</code>, <code>wlan0</code>+<code>hci0</code> UP, dual 10-bit <code>AM10</code> HEVC, and full LG OLED visual PASS across SDR, TV-LED CMv2.9/4.0 + P7 FEL, LLDV-YUV422 + P7 FEL, and DV&rarr;HDR10) are strictly separated from remaining RF/AVR/USB3/UI/Auto-DV work and permanent silicon/PCB/DRM boundaries.
