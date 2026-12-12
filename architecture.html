@@ -575,6 +575,62 @@
       gap: 6px;
     }
 
+    .analytics-privacy {
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .analytics-privacy summary {
+      width: fit-content;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 4px 0;
+    }
+
+    .analytics-privacy summary:hover {
+      color: var(--accent);
+    }
+
+    .analytics-privacy p {
+      margin: 8px 0;
+      max-width: 80ch;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .analytics-opt-out-btn {
+      appearance: none;
+      margin-top: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .analytics-opt-out-btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    .analytics-opt-out-btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    @media print {
+      .analytics-privacy {
+        display: none;
+      }
+    }
+
     @media (max-width: 720px) {
       .container {
         padding: 18px 14px 48px;
@@ -587,6 +643,7 @@
       }
     }
   </style>
+  <script type="module" src="analytics.mjs"></script>
 </head>
 <body>
   <header class="topbar">
@@ -952,6 +1009,17 @@ booti 0x08080000 0x13000000 0x10000000</code></pre>
       <div>
         <strong>Verification Policy:</strong> Hardware register addresses, bitfields, and live silicon behavior on Ugoos AM6B+ (<code>0001</code>–<code>0072</code>, <code>0074</code>–<code>0075</code>, plus <code>S922X-J/mesa</code> <code>panvk</code>) are strictly distinguished from active follow-up items (Auto-FEL visual/pacing tuning, <code>0073</code> MPEG-4/H.263 decode EOS, full 3.2M <code>deqp-vk</code> mustpass, and 1-hour soak).
       </div>
+      <details id="analytics-privacy" class="analytics-privacy">
+        <summary>Analytics, privacy &amp; opt-out</summary>
+        <p>
+          This static site uses cookieless <strong>Cloudflare Web Analytics</strong> for aggregate pageview and performance metrics, plus an optional privacy-restricted <strong>PostHog US Cloud</strong> module (vendored ES module, zero session replay, zero autocapture, zero heatmaps, zero person profiles, and project-level client IP discard enabled) to understand documentation page visits, approximate country/region/city (no coordinates or stored IP), section reading time, parity-matrix filter usage (never search input), and outbound repository/nightly link clicks.
+        </p>
+        <p>
+          When enabled, a random first-party cookie (<code>s922xj_analytics</code>) links visits in this browser for up to 90 days from creation without identifying you; clearing cookies removes it. <strong>Global Privacy Control (GPC)</strong>, <strong>Do Not Track (DNT)</strong>, or appending <code>?analytics=off</code> stops PostHog before its module loads or reads any cookie. Cloudflare Web Analytics remains separate and cookieless.
+        </p>
+        <button id="analytics-opt-out" type="button" class="analytics-opt-out-btn">Turn off PostHog analytics</button>
+        <p id="analytics-status" role="status">With JavaScript disabled, PostHog analytics does not run. Enable Global Privacy Control in your browser to opt out before any visit.</p>
+      </details>
     </footer>
   </main>
 
@@ -1016,5 +1084,6 @@ booti 0x08080000 0x13000000 0x10000000</code></pre>
       });
     })();
   </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8d21be9aae8e4862a6a8df4533735600"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
