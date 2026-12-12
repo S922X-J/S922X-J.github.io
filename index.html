@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S922X-J Mainline Linux — Clean-Room Dolby Vision &amp; FEL on Ugoos AM6B+</title>
+  <meta name="description" content="Mainline Linux v7.2+ for Amlogic S922X-J (Ugoos AM6B+) with clean-room open-source Dolby Vision (TV-LED CMv2.9/CMv4.0, Profile 7 FEL dual-layer, LLDV, DV to HDR10, HDR10+ to DV P8.1) and zero proprietary dovi.ko.">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-subtle: #f1f5f9;
+      --surface: #ffffff;
+      --surface-hover: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+
+      --green-bg: #ecfdf5;
+      --green-text: #065f46;
+      --green-border: #a7f3d0;
+
+      --amber-bg: #fffbeb;
+      --amber-text: #92400e;
+      --amber-border: #fde68a;
+
+      --red-bg: #fef2f2;
+      --red-text: #991b1b;
+      --red-border: #fecaca;
+
+      --violet-bg: #f5f3ff;
+      --violet-text: #5b21b6;
+      --violet-border: #ddd6fe;
+
+      --sky-bg: #f0f9ff;
+      --sky-text: #075985;
+      --sky-border: #bae6fd;
+
+      --slate-bg: #f1f5f9;
+      --slate-text: #334155;
+      --slate-border: #cbd5e1;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius: 10px;
+      --radius-sm: 6px;
+      --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --bg-subtle: #111827;
+        --surface: #131c31;
+        --surface-hover: #1a2540;
+        --border: #1e293b;
+        --border-strong: #334155;
+        --text: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --accent: #60a5fa;
+        --accent-soft: rgba(59, 130, 246, 0.14);
+        --accent-border: rgba(96, 165, 250, 0.35);
+
+        --green-bg: rgba(16, 185, 129, 0.14);
+        --green-text: #6ee7b7;
+        --green-border: rgba(16, 185, 129, 0.35);
+
+        --amber-bg: rgba(245, 158, 11, 0.14);
+        --amber-text: #fcd34d;
+        --amber-border: rgba(245, 158, 11, 0.35);
+
+        --red-bg: rgba(239, 68, 68, 0.14);
+        --red-text: #fca5a5;
+        --red-border: rgba(239, 68, 68, 0.35);
+
+        --violet-bg: rgba(139, 92, 246, 0.16);
+        --violet-text: #c4b5fd;
+        --violet-border: rgba(139, 92, 246, 0.38);
+
+        --sky-bg: rgba(14, 165, 233, 0.14);
+        --sky-text: #7dd3fc;
+        --sky-border: rgba(14, 165, 233, 0.35);
+
+        --slate-bg: rgba(148, 163, 184, 0.14);
+        --slate-text: #cbd5e1;
+        --slate-border: rgba(148, 163, 184, 0.32);
+
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+        --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-subtle: #111827;
+      --surface: #131c31;
+      --surface-hover: #1a2540;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-border: rgba(96, 165, 250, 0.35);
+
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-text: #6ee7b7;
+      --green-border: rgba(16, 185, 129, 0.35);
+
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-text: #fcd34d;
+      --amber-border: rgba(245, 158, 11, 0.35);
+
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-text: #fca5a5;
+      --red-border: rgba(239, 68, 68, 0.35);
+
+      --violet-bg: rgba(139, 92, 246, 0.16);
+      --violet-text: #c4b5fd;
+      --violet-border: rgba(139, 92, 246, 0.38);
+
+      --sky-bg: rgba(14, 165, 233, 0.14);
+      --sky-text: #7dd3fc;
+      --sky-border: rgba(14, 165, 233, 0.35);
+
+      --slate-bg: rgba(148, 163, 184, 0.14);
+      --slate-text: #cbd5e1;
+      --slate-border: rgba(148, 163, 184, 0.32);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, .mono {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.08em 0.35em;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Sticky Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--bg-subtle);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links a.page-tab {
+      font-weight: 650;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    .nav-links a.page-tab:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .nav-links a.page-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .pill-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border-strong);
+      margin: 0 4px;
+    }
+
+    .theme-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Hero Header */
+    .hero {
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(23px, 3vw, 31px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      max-width: 980px;
+    }
+
+    .hero-sub {
+      margin: 0 0 16px;
+      color: var(--text-secondary);
+      max-width: 960px;
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 650;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-link:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    .btn-link.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-link.primary:hover {
+      opacity: 0.94;
+      color: #ffffff;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-chip strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-value .kpi-denom {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .kpi-detail {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .kpi-accent-green { border-top: 3px solid #10b981; }
+    .kpi-accent-sky { border-top: 3px solid #0ea5e9; }
+    .kpi-accent-slate { border-top: 3px solid #64748b; }
+    .kpi-accent-violet { border-top: 3px solid #8b5cf6; }
+
+    /* Sections */
+    section {
+      margin-bottom: 40px;
+      scroll-margin-top: 68px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      margin: 4px 0 0;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      max-width: 920px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 650;
+      line-height: 1.25;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .b-green {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .b-amber {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .b-violet {
+      background: var(--violet-bg);
+      color: var(--violet-text);
+      border-color: var(--violet-border);
+    }
+
+    .b-sky {
+      background: var(--sky-bg);
+      color: var(--sky-text);
+      border-color: var(--sky-border);
+    }
+
+    .b-slate {
+      background: var(--slate-bg);
+      color: var(--slate-text);
+      border-color: var(--slate-border);
+    }
+
+    /* Mode Pill Grid */
+    .mode-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid #10b981;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 8px;
+    }
+
+    .mode-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .mode-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .mode-item-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tables */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    thead th {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.045em;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--surface-hover);
+    }
+
+    .feature-name {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .feature-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .repo-link {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    /* Architecture Diagram Card */
+    .arch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .arch-diagram-wrap {
+      padding: 18px 18px 12px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .arch-svg {
+      display: block;
+      width: 100%;
+      min-width: 860px;
+      max-width: 1360px;
+      height: auto;
+      margin: 0 auto;
+      font-family: var(--font-sans);
+    }
+
+    .arch-svg .mono-svg {
+      font-family: var(--font-mono);
+    }
+
+    .arch-stages {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      padding: 16px 18px;
+    }
+
+    .arch-stage {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .arch-stage-title {
+      font-size: 13px;
+      font-weight: 750;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .arch-stage p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    /* Analysis / Ethos Cards */
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .analysis-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .analysis-card h3 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      font-weight: 750;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .analysis-card p {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .analysis-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .analysis-card ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .analysis-card li {
+      margin-bottom: 5px;
+    }
+
+    .analysis-card.callout-good {
+      border-left: 4px solid #10b981;
+    }
+
+    .analysis-card.callout-info {
+      border-left: 4px solid #0ea5e9;
+    }
+
+    .analysis-card.callout-violet {
+      border-left: 4px solid #8b5cf6;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 18px 14px 48px;
+      }
+      .topbar-inner {
+        padding: 10px 14px;
+      }
+      .pill-divider {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>S922X-J Mainline Linux</span>
+        <span class="brand-tag">v7.2+ • Ugoos AM6B+</span>
+      </a>
+      <nav class="nav-links" aria-label="Site navigation">
+        <a href="index.html" class="page-tab active" aria-current="page">Overview</a>
+        <a href="parity-matrix.html" class="page-tab">Parity Matrix</a>
+        <span class="pill-divider" aria-hidden="true"></span>
+        <a href="#silicon-results">Silicon Results</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#repositories">Repositories</a>
+        <a href="#ethos">Clean-Room &amp; Upstream</a>
+        <a href="https://github.com/S922X-J" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle light or dark theme">
+        <span id="themeIcon" aria-hidden="true">◐</span>
+        <span id="themeLabel">Theme: Auto</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. What This Is -->
+    <div class="hero" id="overview">
+      <h1>Mainline Linux v7.2+ with Clean-Room Dolby Vision &amp; Profile 7 FEL for Amlogic S922X-J</h1>
+      <p class="hero-sub">
+        Mainline Linux <code>v7.2+</code> (<code>v7.2.11</code> baseline) for the <strong>Amlogic S922X-J</strong> (<code>G12B</code>, <strong>Ugoos AM6B+</strong>) implementing open-source Dolby Vision display processing directly in <code>drm/meson</code> and <code>dw-hdmi</code>—covering <strong>TV-LED</strong> (<code>CMv2.9</code> and <code>CMv4.0</code>), <strong>Profile 7 Full Enhancement Layer (FEL)</strong> dual-layer hardware composition, <strong>Player-LED LLDV</strong>, <strong>Dolby Vision &rarr; HDR10</strong>, and integer <strong>HDR10+ &rarr; Dolby Vision Profile 8.1</strong> conversion—with zero proprietary <code>dovi.ko</code> module and zero vendor BSP kernel dependencies.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-link primary" href="parity-matrix.html">Inspect Subsystem &amp; Blob Parity Matrix &rarr;</a>
+        <a class="btn-link" href="https://github.com/S922X-J/linux" target="_blank" rel="noopener">Kernel Tree (<code>S922X-J/linux</code>)</a>
+        <a class="btn-link" href="https://github.com/S922X-J/dovi-core" target="_blank" rel="noopener">Clean-Room DV Core &amp; Spec (<code>dovi-core</code>)</a>
+        <a class="btn-link" href="https://github.com/S922X-J" target="_blank" rel="noopener">All GitHub Repositories</a>
+      </div>
+      <div class="meta-strip">
+        <span class="meta-chip"><strong>Target Hardware:</strong> Ugoos AM6B+ (Amlogic S922X-J Rev B, 4 GB LPDDR4, 32 GB HS200 eMMC)</span>
+        <span class="meta-chip"><strong>Kernel Baseline:</strong> Mainline Linux <code>v7.2.11</code></span>
+        <span class="meta-chip"><strong>DV Engine:</strong> Clean-room C11 + <code>#![no_std]</code> Rust (<code>GPL-2.0-only OR MIT</code>)</span>
+        <span class="meta-chip"><strong>Boot Safety:</strong> External USB boot on unmodified stock bootloader (0 eMMC writes)</span>
+      </div>
+    </div>
+
+    <div class="kpi-grid" aria-label="Headline silicon metrics">
+      <div class="kpi-card kpi-accent-green">
+        <div class="kpi-label">LG OLED Visual Modes</div>
+        <div class="kpi-value">7 <span class="kpi-denom">/ 7 PASS</span></div>
+        <div class="kpi-detail">
+          SDR, TV-LED CMv2.9, TV-LED CMv4.0, TV-LED + P7 FEL dual-layer, LLDV-YUV422 4K60, LLDV + P7 FEL dual-layer, and DV&rarr;HDR10 verified live on an LG OLED sink.
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-accent-sky">
+        <div class="kpi-label">eMMC 5.1 HS200 Read</div>
+        <div class="kpi-value">165 <span class="kpi-denom">MB/s peak</span></div>
+        <div class="kpi-detail">
+          <code>163 MB/s</code> sustained / <code>~165 MB/s</code> peak sequential <code>O_DIRECT</code> read (+129% over stock mainline <code>71.3 MB/s</code> via hard-IRQ descriptor-chain completion).
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-accent-violet">
+        <div class="kpi-label">Proprietary Kernel Modules</div>
+        <div class="kpi-value">0 <span class="kpi-denom">modules</span></div>
+        <div class="kpi-detail">
+          Vendor <code>dovi.ko</code>, <code>amvdec_ports</code>, <code>amhdmitx</code>, Mali DDK <code>mali_kbase</code>, and <code>dhd.ko</code> replaced by in-tree mainline drivers and 2 standard <code>linux-firmware</code> files.
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-accent-slate">
+        <div class="kpi-label">Internal eMMC Modifications</div>
+        <div class="kpi-value">0 <span class="kpi-denom">bytes written</span></div>
+        <div class="kpi-detail">
+          Headless Armbian Noble (Ubuntu 24.04 ARM64) boots from removable USB via stock <code>U-Boot 2015.01</code>; internal Android or CoreELEC eMMC stays untouched.
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Live Silicon Results -->
+    <section id="silicon-results">
+      <div class="section-head">
+        <div>
+          <h2>Live Silicon Results on Ugoos AM6B+</h2>
+          <p class="section-desc">
+            Measurements recorded directly on Ugoos AM6B+ silicon running mainline Linux <code>v7.2.11</code> from an Armbian Noble USB image, paired with an LG OLED display over HDMI. Live-measured hardware results are kept separate from queued physical AVR/RF checks; see the <a href="parity-matrix.html">Parity Matrix</a> for per-patch provenance.
+          </p>
+        </div>
+      </div>
+
+      <div class="mode-strip" aria-label="Verified display output modes">
+        <div class="mode-strip-head">
+          <span>Verified Display &amp; Dynamic Metadata Modes (LG OLED Sink, Zero <code>dovi.ko</code>)</span>
+          <span class="badge b-green"><span class="badge-dot"></span>7 / 7 Live Visual PASS + P8.1 Bridge</span>
+        </div>
+        <div class="mode-grid">
+          <div class="mode-item">
+            <div class="mode-item-top"><span>1. TV-LED CMv2.9</span><span class="badge b-green">PASS</span></div>
+            <div class="mode-item-sub">8-bit RGB 4:4:4 HDMI tunnel + Core 3 <code>GenerateOutputMd</code> + 12-byte Dolby VSIF</div>
+          </div>
+          <div class="mode-item">
+            <div class="mode-item-top"><span>2. TV-LED CMv4.0</span><span class="badge b-green">PASS</span></div>
+            <div class="mode-item-sub">CMv4.0 L8/L9/L11 extension parsing + 82B/22-word <code>L254</code> output DM framing</div>
+          </div>
+          <div class="mode-item">
+            <div class="mode-item-top"><span>3. TV-LED + P7 FEL</span><span class="badge b-green">PASS</span></div>
+            <div class="mode-item-sub">4K BL (<code>VD1</code>) + 1080p EL (<code>VD2</code> <code>AFBCD1</code>) + Core 1A composer + 4K OSD @ 60 Hz</div>
+          </div>
+          <div class="mode-item">
+            <div class="mode-item-top"><span>4. LLDV-YUV422 4K60</span><span class="badge b-green">PASS</span></div>
+            <div class="mode-item-sub">12-bit 4:2:2 <code>UYVY12_1X24</code> at 594 MHz (1.0&times; TMDS), VSVDB target-primary gamut</div>
+          </div>
+          <div class="mode-item">
+            <div class="mode-item-top"><span>5. LLDV + P7 FEL</span><span class="badge b-green">PASS</span></div>
+            <div class="mode-item-sub">Dual-layer 4K BL + 1080p <code>VD2</code> FEL reconstruction into Player-LED 12-bit 4:2:2</div>
+          </div>
+          <div class="mode-item">
+            <div class="mode-item-top"><span>6. DV &rarr; HDR10</span><span class="badge b-green">PASS</span></div>
+            <div class="mode-item-sub">PQ output mapping + CTA-861.3 BT.2020/D65 static DRM InfoFrame + BT.2020 AVI</div>
+          </div>
+          <div class="mode-item">
+            <div class="mode-item-top"><span>7. SDR Bypass &amp; Restore</span><span class="badge b-green">PASS</span></div>
+            <div class="mode-item-sub">Atomic Core 1A/2A/3 teardown &amp; VPP matrix/clip restore across DV&harr;SDR transitions</div>
+          </div>
+          <div class="mode-item">
+            <div class="mode-item-top"><span>HDR10+ &rarr; DV P8.1</span><span class="badge b-sky">Core + KMS</span></div>
+            <div class="mode-item-sub">Integer ST 2094-40 &rarr; CMv2.9 <code>L1</code>+<code>2&times;L2</code> synthesis for DV-only OLEDs; native <code>0x90848b</code> VSIF otherwise</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Subsystem</th>
+                <th>Mainline Driver / Stack</th>
+                <th>Verified Silicon Result</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="feature-name">Dolby Vision VPU &amp; HDMI Tunnel</div>
+                  <div class="feature-sub">Core 1A, Core 2A, Core 3, Synopsys <code>dw-hdmi</code></div>
+                </td>
+                <td><code>drm/meson</code> + <code>dw-hdmi</code> + clean-room C11 <code>dovi-core</code></td>
+                <td><code>&lt; 6 &micro;s</code> per-VSYNC Core 3 tunnel FIFO re-arm (<code>721/721</code> frames @ 60 Hz, 0 drops), YUV-wired <code>TX_INVID0 = 0x09</code> HDMI bus, every-frame VSIF updates, 4K Core 2A <code>OSD1</code> graphics overlay.</td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>Verified on LG OLED</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="feature-name">Dual-Instance 10-bit HEVC Decode</div>
+                  <div class="feature-sub">4K Base Layer + 1080p Profile 7 FEL</div>
+                </td>
+                <td><code>meson-vdec</code> (<code>hevc_multi=1</code>) + <code>g12a_hevc_mmu.bin</code></td>
+                <td>Zero-copy 10-bit <code>V4L2_PIX_FMT_AM21C10</code> (<code>AM10</code>) and 8-bit <code>AM21C</code> scatter FBC export; time-sliced concurrent dual-stream 10-bit HEVC hardware decode verified with CRC stability.</td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>Verified on Silicon</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="feature-name">eMMC 5.1 HS200 Storage</div>
+                  <div class="feature-sub">32 GB internal eMMC (read-only benchmarked)</div>
+                </td>
+                <td><code>meson-gx-mmc</code> (200 MHz HS200, hard-IRQ descriptor chain)</td>
+                <td><code>163 MB/s</code> sustained (512 MiB <code>O_DIRECT</code>) to <code>~165 MB/s</code> peak sequential read, up +129% from baseline mainline <code>71.3 MB/s</code> by completing 1024-block SG chains in hard-IRQ context.</td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>Verified on Silicon</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="feature-name">GPU &amp; Display Compositing</div>
+                  <div class="feature-sub">ARM Mali-G52 MP6 (<code>0x7212</code>)</div>
+                </td>
+                <td><code>drm/panfrost</code> + Mesa Gallium (OpenGL ES 3.1 / GL 3.1)</td>
+                <td>Fixed 800 mV <code>vdd_ee</code> <code>mali-supply</code> binding eliminates regulator warnings; hardware AFBC and zero-copy DRM/KMS scanout active with <code>0</code> GPU faults.</td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>Verified on Silicon</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="feature-name">CPU, big.LITTLE EAS &amp; Thermals</div>
+                  <div class="feature-sub">4&times; Cortex-A73 @ 2.21 GHz + 2&times; Cortex-A53 @ 1.80 GHz</div>
+                </td>
+                <td><code>cpufreq-dt</code> + Energy Aware Scheduling + <code>amlogic_thermal</code></td>
+                <td>All 6 cores online with <code>sched_energy_aware=1</code> (<code>pd0: 0-1</code>, <code>pd1: 2-5</code>); 3-bit BJT thermal channel mask fix reads <code>32.3 &deg;C</code> CPU / <code>34.2 &deg;C</code> DDR idle cleanly.</td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>Verified on Silicon</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="feature-name">HDMI 8ch HBR Audio &amp; Optical SPDIF</div>
+                  <div class="feature-sub">LPCM 2ch–8ch, TrueHD/Atmos, DTS-HD MA, AC-3/E-AC-3</div>
+                </td>
+                <td><code>axg-sound-card</code> + <code>dw-hdmi-i2s-audio</code> + ALSA UCM2</td>
+                <td><code>UGOOS-AM6B-PLUS</code> ALSA card live-enumerates <code>HDMI1</code> (8ch LPCM), <code>HDMI2</code> (IEC958 + 8ch 192 kHz HBR bitstream passthrough via 4&times; I2S lanes), and <code>SPDIF</code> TOSLINK; AVR listening check queued.</td>
+                <td><span class="badge b-sky"><span class="badge-dot"></span>Probed • AVR Queued</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="feature-name">ES8388 3.5 mm Analog Line-Out</div>
+                  <div class="feature-sub">I2C <code>1-0010</code> codec + <code>GPIOAO_2</code> amp enable</div>
+                </td>
+                <td><code>snd-soc-es8328-i2c</code> + <code>simple-audio-amplifier</code></td>
+                <td>Dynamic slave MCLK tolerance (<code>12.288</code> / <code>11.2896 MHz</code> across 48 / 44.1 kHz families) and ALSA UCM2 <code>Line</code> 0 dB DAC initialization wired; physical line-out listening check queued.</td>
+                <td><span class="badge b-sky"><span class="badge-dot"></span>Wired • Line Queued</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="feature-name">HDMI-CEC &amp; Ugoos UR-01 IR Remote</div>
+                  <div class="feature-sub"><code>ao-cecb</code> + <code>meson-ir</code> (<code>0xff808040</code>)</div>
+                </td>
+                <td><code>meson-ao-cec-g12a</code> + <code>meson-ir</code> (<code>rc-khadas</code> NEC)</td>
+                <td><code>/dev/cec0</code> negotiates physical address <code>1.0.0.0</code> with LG OLED; <code>meson-ir</code> binds <code>rc0</code> with built-in <code>RC_CORE</code> and <code>IR_NEC_DECODER</code>.</td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>Verified on Silicon</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="feature-name">Gigabit Ethernet, Wi-Fi 6 &amp; Bluetooth 5.0</div>
+                  <div class="feature-sub">RTL8211F RGMII + Ampak AP6275S (BCM43752)</div>
+                </td>
+                <td><code>dwmac-meson8b</code> + <code>brcmfmac</code> (SDIO) + <code>hci_bcm</code></td>
+                <td><code>eth0</code> runs at <code>1000Mb/s</code> Full Duplex (<code>irq=POLL</code>; <code>GPIOZ_14</code> NC on PCB); <code>wlan0</code> (<code>cap-sdio-irq</code>) and <code>hci0</code> (2 Mbaud UART) initialize UP via <code>linux-firmware</code>.</td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>Interfaces UP</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Architecture -->
+    <section id="architecture">
+      <div class="section-head">
+        <div>
+          <h2>Architecture: Transparent Kernel Auto-DV / Auto-FEL Bridge</h2>
+          <p class="section-desc">
+            Dolby Vision RPU parsing, Profile 7 FEL second-layer HEVC decoding, and HDMI tunneling run inside the kernel along the <code>DMA-BUF</code> physical-address boundary. Stock Linux media stacks—Native Jellyfin + <code>mpv</code>, Kodi GBM, and PipeWire—play single-layer and Profile 7 FEL streams with zero Dolby Vision code in userspace, needing only generic FFmpeg V4L2-DRMPRIME 10-bit <code>AM21C10</code> buffer export.
+          </p>
+        </div>
+      </div>
+
+      <div class="arch-card">
+        <div class="arch-diagram-wrap">
+          <svg class="arch-svg" viewBox="0 0 1120 390" role="img" aria-labelledby="archTitle archDesc">
+            <title id="archTitle">Transparent Kernel Auto-DV and Auto-FEL Bridge Architecture</title>
+            <desc id="archDesc">Data flow from HEVC Annex-B bitstream into meson-vdec (hevc_multi=1), splitting Base Layer DMA-BUF to unmodified stock userspace (FFmpeg, mpv, Jellyfin, Kodi, Panfrost, PipeWire) while publishing RPU, HDR10+ SEI, and decoded Profile 7 FEL buffers via meson-vdec-sideband to drm/meson (VD1, VD2 AFBCD1, Core 1A/2A/3) and dw-hdmi.</desc>
+            <defs>
+              <marker id="arrowAccent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)" />
+              </marker>
+              <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--green-text)" />
+              </marker>
+              <marker id="arrowMuted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--text-muted)" />
+              </marker>
+            </defs>
+
+            <!-- Boundary Lanes -->
+            <rect x="330" y="14" width="380" height="164" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-dasharray="5 4" />
+            <text x="346" y="36" fill="var(--text-muted)" font-size="11" font-weight="700" letter-spacing="0.06em">STOCK USERSPACE (ZERO DOLBY VISION CODE)</text>
+
+            <rect x="14" y="196" width="1092" height="180" rx="10" fill="var(--surface)" stroke="var(--accent-border)" />
+            <text x="30" y="218" fill="var(--accent)" font-size="11" font-weight="700" letter-spacing="0.06em">MAINLINE LINUX v7.2+ KERNEL SPACE (CLEAN-ROOM AUTO-DV / AUTO-FEL PIPELINE)</text>
+
+            <!-- Input Stream Box -->
+            <rect x="24" y="50" width="256" height="114" rx="8" fill="var(--surface)" stroke="var(--border-strong)" />
+            <text x="40" y="74" fill="var(--text)" font-size="13" font-weight="750">HEVC / HDR10+ Bitstream</text>
+            <text x="40" y="95" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• 10-bit HEVC Base Layer (BL)</text>
+            <text x="40" y="114" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• NAL_UNSPEC62 (DV RPU)</text>
+            <text x="40" y="133" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• NAL_UNSPEC63 (P7 FEL / MEL)</text>
+            <text x="40" y="152" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• ITU-T T.35 ST 2094-40 SEI</text>
+
+            <!-- Arrow: Stream -> meson-vdec -->
+            <path d="M 152 164 L 152 232" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrowAccent)" />
+            <text x="160" y="188" fill="var(--text-muted)" font-size="10.5" class="mono-svg">V4L2 OUTPUT</text>
+
+            <!-- Stage 1: meson-vdec -->
+            <rect x="30" y="236" width="280" height="124" rx="8" fill="var(--accent-soft)" stroke="var(--accent-border)" />
+            <text x="46" y="259" fill="var(--text)" font-size="13" font-weight="750">1. meson-vdec (hevc_multi=1)</text>
+            <text x="46" y="279" fill="var(--text-secondary)" font-size="11.5">In-band Annex-B NAL &amp; T.35 SEI scanner</text>
+            <text x="46" y="298" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• BL -&gt; 4K 10-bit AM21C10 FBC</text>
+            <text x="46" y="317" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• FEL -&gt; internal el_sess 1080p</text>
+            <text x="46" y="336" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• MEL -&gt; RPU kept, EL skipped</text>
+
+            <!-- Stage 3: Stock Userspace Boxes -->
+            <rect x="346" y="50" width="210" height="114" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+            <text x="360" y="73" fill="var(--text)" font-size="12.5" font-weight="750">FFmpeg + mpv / Jellyfin / Kodi</text>
+            <text x="360" y="93" fill="var(--text-secondary)" font-size="11" class="mono-svg">VIDIOC_EXPBUF (DRM_PRIME)</text>
+            <text x="360" y="111" fill="var(--text-secondary)" font-size="11" class="mono-svg">DRM_FORMAT_YUV420_10BIT</text>
+            <text x="360" y="129" fill="var(--text-secondary)" font-size="11" class="mono-svg">+ AMLOGIC_FBC_SCATTER</text>
+            <text x="360" y="149" fill="var(--text-muted)" font-size="11">Flips BL DMA-BUF to KMS VD1</text>
+
+            <rect x="568" y="50" width="128" height="114" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+            <text x="580" y="73" fill="var(--text)" font-size="12.5" font-weight="750">Mesa + PipeWire</text>
+            <text x="580" y="93" fill="var(--text-secondary)" font-size="11">Panfrost GLES 3.1</text>
+            <text x="580" y="110" fill="var(--text-secondary)" font-size="11" class="mono-svg">4K UI -&gt; OSD1</text>
+            <text x="580" y="130" fill="var(--text-secondary)" font-size="11">ALSA UCM2 audio</text>
+            <text x="580" y="147" fill="var(--text-secondary)" font-size="11" class="mono-svg">HDMI1 / HDMI2 HBR</text>
+
+            <!-- Arrow: meson-vdec -> Userspace (DMA-BUF) -->
+            <path d="M 270 236 L 270 107 L 342 107" fill="none" stroke="var(--text-muted)" stroke-width="1.8" marker-end="url(#arrowMuted)" />
+            <text x="276" y="191" fill="var(--text-muted)" font-size="10.5" class="mono-svg">BL DMA-BUF fd</text>
+
+            <!-- Stage 2: meson-vdec-sideband -->
+            <rect x="348" y="236" width="256" height="124" rx="8" fill="var(--violet-bg)" stroke="var(--violet-border)" />
+            <text x="364" y="259" fill="var(--text)" font-size="13" font-weight="750">2. meson-vdec-sideband</text>
+            <text x="364" y="279" fill="var(--text-secondary)" font-size="11.5">POC/PTS-ordered kernel registry</text>
+            <text x="364" y="298" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">Key: (bl_paddr, bl_size)</text>
+            <text x="364" y="317" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• Raw RPU / ST 2094-40 SEI</text>
+            <text x="364" y="336" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• Refcounted el_buf (FEL)</text>
+
+            <!-- Arrow: meson-vdec -> sideband -->
+            <path d="M 310 298 L 344 298" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrowAccent)" />
+
+            <!-- Stage 4a: drm/meson -->
+            <rect x="642" y="236" width="268" height="124" rx="8" fill="var(--green-bg)" stroke="var(--green-border)" />
+            <text x="658" y="259" fill="var(--text)" font-size="13" font-weight="750">3. drm/meson + dovi-core</text>
+            <text x="658" y="279" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• VD1 (BL) + shadow VD2 (AFBCD1 EL)</text>
+            <text x="658" y="298" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• Core 1A ICtCp_DM + LUTs + Comp</text>
+            <text x="658" y="317" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• Core 2A OSD1 • Core 3 (&lt;6us IRQ)</text>
+            <text x="658" y="336" fill="var(--text-secondary)" font-size="11.5" class="mono-svg">• Sink-aware HDR10+ -&gt; DV P8.1</text>
+
+            <!-- Arrow: Userspace KMS commit -> drm/meson -->
+            <path d="M 556 107 L 758 107 L 758 232" fill="none" stroke="var(--text-muted)" stroke-width="1.8" marker-end="url(#arrowMuted)" />
+            <text x="766" y="156" fill="var(--text-muted)" font-size="10.5" class="mono-svg">KMS atomic flip</text>
+            <text x="766" y="171" fill="var(--text-muted)" font-size="10.5" class="mono-svg">(VD1 + OSD1)</text>
+
+            <!-- Arrow: sideband -> drm/meson -->
+            <path d="M 604 298 L 638 298" fill="none" stroke="var(--green-text)" stroke-width="2" marker-end="url(#arrowGreen)" />
+
+            <!-- Stage 4b: dw-hdmi + OLED -->
+            <rect x="944" y="236" width="148" height="124" rx="8" fill="var(--sky-bg)" stroke="var(--sky-border)" />
+            <text x="958" y="259" fill="var(--text)" font-size="13" font-weight="750">4. dw-hdmi</text>
+            <text x="958" y="279" fill="var(--text-secondary)" font-size="11" class="mono-svg">TX_INVID0 = 0x09</text>
+            <text x="958" y="297" fill="var(--text-secondary)" font-size="11" class="mono-svg">Every-frame VSIF</text>
+            <text x="958" y="315" fill="var(--text-secondary)" font-size="11" class="mono-svg">RGB8 tunnel /</text>
+            <text x="958" y="332" fill="var(--text-secondary)" font-size="11" class="mono-svg">LLDV UYVY12_1X24</text>
+            <text x="958" y="349" fill="var(--text-secondary)" font-size="11" class="mono-svg">8ch 192kHz HBR</text>
+
+            <!-- Arrow: drm/meson -> dw-hdmi -->
+            <path d="M 910 298 L 940 298" fill="none" stroke="var(--green-text)" stroke-width="2" marker-end="url(#arrowGreen)" />
+
+            <!-- Sink Box -->
+            <rect x="944" y="64" width="148" height="86" rx="8" fill="var(--surface)" stroke="var(--green-border)" stroke-width="1.6" />
+            <text x="960" y="90" fill="var(--text)" font-size="13" font-weight="750">HDMI OLED / AVR</text>
+            <text x="960" y="110" fill="var(--text-secondary)" font-size="11.5">EDID VSVDB parsed</text>
+            <text x="960" y="128" fill="var(--green-text)" font-size="11.5" font-weight="700">TV-LED / LLDV /</text>
+            <text x="960" y="143" fill="var(--green-text)" font-size="11.5" font-weight="700">HDR10 + TrueHD</text>
+
+            <!-- Arrow: dw-hdmi -> Sink -->
+            <path d="M 1018 236 L 1018 154" fill="none" stroke="var(--green-text)" stroke-width="2" marker-end="url(#arrowGreen)" />
+          </svg>
+        </div>
+
+        <div class="arch-stages">
+          <div class="arch-stage">
+            <div class="arch-stage-title">
+              <span>1. In-Band Split &amp; Internal FEL Decode</span>
+              <code>meson-vdec</code>
+            </div>
+            <p>
+              With <code>hevc_multi=1</code>, <code>meson-vdec</code> parses Annex-B access units in-band for <code>UNSPEC62</code> RPUs, <code>UNSPEC63</code> Profile 7 EL NALs, and ST 2094-40 HDR10+ SEIs. MEL streams retain the RPU without spawning a second decoder; FEL streams transparently decode 1080p 10-bit residuals on an internal <code>el_sess</code> hardware context.
+            </p>
+          </div>
+          <div class="arch-stage">
+            <div class="arch-stage-title">
+              <span>2. Physical-Address Sideband Registry</span>
+              <code>DMA-BUF</code>
+            </div>
+            <p>
+              Built-in <code>meson-vdec-sideband</code> binds each decoded Base Layer buffer's physical address <code>(bl_paddr, bl_size)</code> to its POC/PTS-matched RPU, HDR10+ T.35 payload, and refcounted <code>el_buf</code>, avoiding custom V4L2 controls or DRM UAPI extensions in media players.
+            </p>
+          </div>
+          <div class="arch-stage">
+            <div class="arch-stage-title">
+              <span>3. Stock Userspace Media Stack</span>
+              <code>FFmpeg / mpv / Kodi</code>
+            </div>
+            <p>
+              A small generic FFmpeg <code>v4l2_m2m</code> patch exports 10-bit <code>V4L2_PIX_FMT_AM21C10</code> buffers as <code>AV_PIX_FMT_DRM_PRIME</code> (<code>DRM_FORMAT_YUV420_10BIT</code> + scatter FBC). Unmodified <code>mpv</code>, Native Jellyfin, and Kodi flip <code>VD1</code> video frames while Panfrost composites 4K UI on <code>OSD1</code> and PipeWire routes UCM2 audio.
+            </p>
+          </div>
+          <div class="arch-stage">
+            <div class="arch-stage-title">
+              <span>4. Atomic KMS Match &amp; Sink Negotiation</span>
+              <code>drm/meson + dw-hdmi</code>
+            </div>
+            <p>
+              On atomic commit, <code>drm/meson</code> resolves <code>VD1</code> in the sideband registry, shadow-programs <code>VD2</code> (<code>AFBCD1</code>) for FEL, parses the sink EDID VSVDB (auto-converting HDR10+ to DV Profile 8.1 on DV-only OLEDs), runs fixed-point Display Management on Core 1A/2A/3, and drives every-frame Dolby VSIF over <code>dw-hdmi</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Repositories & Distro Roadmap -->
+    <section id="repositories">
+      <div class="section-head">
+        <div>
+          <h2>Repositories &amp; Distribution Roadmap</h2>
+          <p class="section-desc">
+            All source trees, clean-room specifications, userspace enablement patches, and distribution build targets are published under the <a href="https://github.com/S922X-J" target="_blank" rel="noopener"><code>github.com/S922X-J</code></a> organization.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Repository</th>
+                <th>Status</th>
+                <th>Component / Stack</th>
+                <th>Scope &amp; Deliverables</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <a class="repo-link" href="https://github.com/S922X-J/linux" target="_blank" rel="noopener">S922X-J/linux</a>
+                </td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>Active</span></td>
+                <td>Mainline Linux <code>v7.2+</code> (<code>GPL-2.0-only</code>)</td>
+                <td>Full kernel source tree for Amlogic S922X-J / Ugoos AM6B+: <code>drm/meson</code> clean-room Dolby Vision &amp; <code>VD2</code> <code>AFBCD1</code> FEL, <code>meson-vdec</code> 10-bit <code>AM21C10</code> &amp; <code>hevc_multi</code>, Auto-DV/FEL sideband bridge, <code>dw-hdmi</code> dynamic VSIF &amp; 8ch HBR audio, <code>meson-gx-mmc</code> HS200, <code>es8328</code>, and <code>amlogic_thermal</code>.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="repo-link" href="https://github.com/S922X-J/dovi-core" target="_blank" rel="noopener">S922X-J/dovi-core</a>
+                </td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>Active</span></td>
+                <td>C11 + <code>#![no_std]</code> Rust + 4-Part Spec (<code>GPL-2.0-only OR MIT</code>)</td>
+                <td>Clean-room Dolby Vision RPU parser, composer solver, fixed-point Display Management (<code>ICtCp_DM</code>, 2%/4% LMS crosstalk, 3D/1D LUTs, <code>GenerateOutputMd</code>), VSVDB/VSIF/DRM InfoFrame builders, integer ST 2094-40 HDR10+&rarr;DV P8.1 converter, and the 4-part open G12A/G12B hardware specification.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="repo-link" href="https://github.com/S922X-J/linux-ugoos-am6b" target="_blank" rel="noopener">S922X-J/linux-ugoos-am6b</a>
+                </td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>Active</span></td>
+                <td>Integration Patch Queue, Test Tools &amp; Upstream Kits</td>
+                <td>Ordered zero-fuzz patch series, 682-register hardware verification oracle (<code>hw-reg-oracle.py</code>), standalone KMS/V4L2 validation utilities (<code>dovi-fel-play</code>, <code>dovi-drm-test</code>, <code>vdec-test</code>, <code>am6b-hw-probe</code>), opt-in Native Jellyfin kiosk overlay, and LKML/ALSA upstream submission kits.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="repo-link" href="https://github.com/S922X-J/armbian-build" target="_blank" rel="noopener">S922X-J/armbian-build</a>
+                </td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>Active</span></td>
+                <td>Armbian Noble 24.04 ARM64 Board Support</td>
+                <td>Board configuration (<code>ugoos-am6b-plus</code>) producing bootable external USB images running mainline Linux <code>v7.2+</code> via stock Amlogic <code>U-Boot 2015.01</code> <code>s905_autoscript</code> without modifying internal eMMC.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="repo-link" href="https://github.com/S922X-J/ffmpeg" target="_blank" rel="noopener">S922X-J/ffmpeg</a>
+                </td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>Active</span></td>
+                <td>FFmpeg V4L2 M2M DRMPRIME + Amlogic FBC</td>
+                <td>Generic <code>libavcodec/v4l2_m2m</code> zero-copy <code>VIDIOC_EXPBUF</code> <code>AV_PIX_FMT_DRM_PRIME</code> export mapping 10-bit <code>V4L2_PIX_FMT_AM21C10</code> and 8-bit <code>AM21C</code> to <code>DRM_FORMAT_MOD_AMLOGIC_FBC</code> (zero Dolby Vision-specific code).</td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="repo-link" href="https://github.com/S922X-J/alsa-ucm-conf" target="_blank" rel="noopener">S922X-J/alsa-ucm-conf</a>
+                </td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>Active</span></td>
+                <td>ALSA Use Case Manager (<code>Syntax 4</code>, <code>BSD-3-Clause</code>)</td>
+                <td>Upstream-formatted ALSA UCM2 profile for <code>UGOOS-AM6B-PLUS</code> (<code>axg-sound-card</code>) exposing <code>HDMI1</code> LPCM, <code>HDMI2</code> IEC958/HBR passthrough, <code>SPDIF</code> optical TOSLINK, and <code>Line</code> ES8388 3.5 mm analog output to PipeWire and WirePlumber.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="repo-link" href="https://github.com/S922X-J/S922X-J.github.io" target="_blank" rel="noopener">S922X-J/S922X-J.github.io</a>
+                </td>
+                <td><span class="badge b-green"><span class="badge-dot"></span>Active</span></td>
+                <td>Static Documentation &amp; Parity Matrix</td>
+                <td>Zero-dependency static HTML/CSS engineering site hosting this overview and the interactive subsystem, licensing, and binary blob verification matrix at <code>s922x-j.github.io</code>.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="repo-link" href="https://github.com/S922X-J/LibreELEC.tv" target="_blank" rel="noopener">S922X-J/LibreELEC.tv</a>
+                </td>
+                <td><span class="badge b-amber"><span class="badge-dot"></span>Planned</span></td>
+                <td>Mainline <code>AMLGX</code> Kodi GBM Appliance</td>
+                <td>Planned LibreELEC <code>AMLGX</code> appliance target combining the <code>S922X-J/linux</code> kernel, <code>S922X-J/ffmpeg</code> <code>AM21C10</code> DRMPRIME export, and <code>alsa-ucm-conf</code> underneath unmodified Kodi GBM.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="repo-link" href="https://github.com/S922X-J/buildroot" target="_blank" rel="noopener">S922X-J/buildroot</a>
+                </td>
+                <td><span class="badge b-amber"><span class="badge-dot"></span>Planned</span></td>
+                <td>Minimal Embedded HTPC / Jellyfin Rootfs</td>
+                <td>Planned minimal fast-booting embedded image target packaging mainline Linux <code>v7.2+</code>, Mesa Panfrost, PipeWire, <code>mpv</code>, and Native Jellyfin playback for Ugoos AM6B+.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Clean-Room & Upstream Linux Ethos -->
+    <section id="ethos">
+      <div class="section-head">
+        <div>
+          <h2>Clean-Room Engineering &amp; Upstream Linux Ethos</h2>
+          <p class="section-desc">
+            Hardware behavior is documented as an explicit register-and-bitstream specification, reimplemented from scratch in auditable C11 and safe Rust, and partitioned so generic SoC fixes return to upstream Linux and ALSA maintainers.
+          </p>
+        </div>
+      </div>
+
+      <div class="analysis-grid">
+        <div class="analysis-card callout-good">
+          <h3>
+            <span>Clean-Room C11 &amp; <code>#![no_std]</code> Rust</span>
+            <span class="badge b-green">Zero Vendor Code</span>
+          </h3>
+          <p>
+            <code>dovi-core</code> implements RPU bitstream parsing, BL+EL composer polynomial/MMR solving, fixed-point Display Management, HDMI tunneling metadata generation, and ST 2094-40 HDR10+&rarr;DV P8.1 conversion in standalone C11 and <code>#![no_std]</code>, <code>#![forbid(unsafe_code)]</code> Rust under <code>GPL-2.0-only OR MIT</code>.
+          </p>
+          <p>
+            Hardware register contracts are documented in a 4-part open specification (<code>docs/spec/01..04</code>) and cross-checked against a 682-register hardware oracle and live LG OLED HDMI output.
+          </p>
+        </div>
+
+        <div class="analysis-card callout-info">
+          <h3>
+            <span>Upstream LKML &amp; ALSA Submissions</span>
+            <span class="badge b-sky">5 Subsystem Kits</span>
+          </h3>
+          <p>
+            General Amlogic G12B / S922X-J fixes are separated into standalone upstream patch series formatted per <code>Documentation/process/submitting-patches.rst</code> and <code>coding-assistants.rst</code>:
+          </p>
+          <ul>
+            <li><code>linux-pm</code> — <code>amlogic_thermal</code> 3-bit BJT TSENSOR channel mask fix</li>
+            <li><code>linux-mmc</code> — <code>meson-gx-mmc</code> hard-IRQ descriptor-chain HS200 throughput</li>
+            <li><code>linux-sound</code> — <code>es8328</code> dynamic slave MCLK across 44.1 / 48 kHz families</li>
+            <li><code>linux-amlogic</code> — W400 / Ugoos AM6B+ device tree &amp; <code>pwm-meson</code> bindings</li>
+            <li><code>alsa-ucm-conf</code> — <code>UGOOS-AM6B-PLUS</code> <code>axg-sound-card</code> UCM2 profile</li>
+          </ul>
+        </div>
+
+        <div class="analysis-card callout-violet">
+          <h3>
+            <span>Non-Destructive USB Boot Architecture</span>
+            <span class="badge b-violet">eMMC Untouched</span>
+          </h3>
+          <p>
+            All testing and daily operation run from external USB flash or SSD media booted via the factory Amlogic <code>U-Boot 2015.01</code> <code>bootfromusb</code> hook (<code>s905_autoscript</code> / <code>cfgload</code>).
+          </p>
+          <p>
+            No bootloader replacement, eMMC flashing, or partition changes are required. Removing the USB drive returns the Ugoos AM6B+ immediately to its existing internal Android or CoreELEC installation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>Organization &amp; Source Trees:</strong>
+        <a href="https://github.com/S922X-J" target="_blank" rel="noopener"><code>github.com/S922X-J</code></a> &bull;
+        <a href="https://github.com/S922X-J/linux" target="_blank" rel="noopener"><code>linux</code></a> &bull;
+        <a href="https://github.com/S922X-J/dovi-core" target="_blank" rel="noopener"><code>dovi-core</code></a> &bull;
+        <a href="https://github.com/S922X-J/linux-ugoos-am6b" target="_blank" rel="noopener"><code>linux-ugoos-am6b</code></a> &bull;
+        <a href="https://github.com/S922X-J/armbian-build" target="_blank" rel="noopener"><code>armbian-build</code></a> &bull;
+        <a href="https://github.com/S922X-J/ffmpeg" target="_blank" rel="noopener"><code>ffmpeg</code></a> &bull;
+        <a href="https://github.com/S922X-J/alsa-ucm-conf" target="_blank" rel="noopener"><code>alsa-ucm-conf</code></a> &bull;
+        <a href="parity-matrix.html">Full Subsystem &amp; Blob Parity Matrix</a>
+      </div>
+      <div>
+        <strong>Verification Policy:</strong> Directly observed Ugoos AM6B+ silicon measurements and LG OLED visual captures on mainline Linux <code>v7.2.11</code> are reported separately from queued physical AVR/RF checks and planned distribution packaging targets.
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var root = document.documentElement;
+      var themeBtn = document.getElementById("themeToggle");
+      var themeLabel = document.getElementById("themeLabel");
+      var themeIcon = document.getElementById("themeIcon");
+      var STORAGE_KEY = "am6b-parity-theme";
+
+      function readSavedTheme() {
+        try {
+          var v = window.localStorage.getItem(STORAGE_KEY);
+          return v === "light" || v === "dark" ? v : "auto";
+        } catch (e) {
+          return "auto";
+        }
+      }
+
+      function saveTheme(mode) {
+        try {
+          if (mode === "auto") {
+            window.localStorage.removeItem(STORAGE_KEY);
+          } else {
+            window.localStorage.setItem(STORAGE_KEY, mode);
+          }
+        } catch (e) {
+          /* ignore storage restrictions */
+        }
+      }
+
+      function applyTheme(mode) {
+        if (mode === "light" || mode === "dark") {
+          root.setAttribute("data-theme", mode);
+        } else {
+          root.removeAttribute("data-theme");
+        }
+        if (mode === "dark") {
+          themeLabel.textContent = "Theme: Dark";
+          themeIcon.textContent = "☾";
+        } else if (mode === "light") {
+          themeLabel.textContent = "Theme: Light";
+          themeIcon.textContent = "☀";
+        } else {
+          themeLabel.textContent = "Theme: Auto";
+          themeIcon.textContent = "◐";
+        }
+      }
+
+      var currentTheme = readSavedTheme();
+      applyTheme(currentTheme);
+
+      themeBtn.addEventListener("click", function () {
+        var order = ["auto", "dark", "light"];
+        var next = order[(order.indexOf(currentTheme) + 1) % order.length];
+        currentTheme = next;
+        saveTheme(next);
+        applyTheme(next);
+      });
+    })();
+  </script>
+</body>
+</html>
